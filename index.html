@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hip and knee osteoarthritis exercise toolkit (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B2A4A; --navy-2:#123A63; --ink:#16202C; --muted:#56616E; --line:#DCE2E8;
+    --bg:#F4F6F8; --orange:#E07A2F; --orange-ink:#A34B0C; --orange-soft:#FDEFE3;
+    --blue-soft:#E5EEF9; --blue-ink:#1D4F91; --teal:#1F8A7A; --teal-soft:#E3F3F0; --teal-ink:#0F5F54;
+    --purple-soft:#EFEAF8; --purple-ink:#5B3D99;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+  a{color:var(--blue-ink)}
+  img{display:block}
+  :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+  .serif{font-family:Fraunces,Georgia,serif;letter-spacing:-0.01em}
+
+  /* Brand bar */
+  .brandbar{background:#fff;border-bottom:1px solid var(--line)}
+  .brandbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+  .logos{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+  .logos img{height:60px;width:auto}
+  .logos img.oarsi{height:46px}
+  .logos .divider{width:1px;height:44px;background:var(--line)}
+  .logo-fallback{display:inline-flex;align-items:center;height:52px;padding:0 16px;border:1.5px dashed #AEB8C2;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted);background:#FAFBFC}
+  .brandbar nav{display:flex;gap:24px;font-size:15px;font-weight:500}
+  .brandbar nav a{color:var(--ink);text-decoration:none}
+  .brandbar nav a:hover{color:var(--orange-ink)}
+
+  /* Hero */
+  .hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+  .hero .deco{position:absolute;right:-120px;top:-140px;width:620px;height:620px;opacity:.5;pointer-events:none}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;padding-top:64px;padding-bottom:120px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#F6B37A}
+  .eyebrow::before{content:"";width:24px;height:2px;background:var(--orange)}
+  .hero h1{font-size:52px;line-height:1.05;margin:16px 0 18px;font-weight:700}
+  .hero p.lead{font-size:19px;color:#CFDCEA;margin:0 0 30px;max-width:600px}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+  .btn-orange{background:var(--orange);color:#fff}
+  .btn-orange:hover{background:#C9661D}
+  .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+  .btn-ghost:hover{border-color:#fff}
+  .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:22px 22px 20px}
+  .stat .n{font-size:46px;font-weight:700;line-height:1;color:#fff}
+  .stat .n span{color:var(--orange)}
+  .stat .l{font-size:14px;color:#CFDCEA;margin-top:8px}
+
+  /* Section tiles */
+  .tiles{margin-top:-72px;position:relative;z-index:2}
+  .tiles-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .tile{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer;box-shadow:0 10px 30px rgba(11,42,74,.08);display:flex;flex-direction:column;gap:10px;transition:transform .15s, box-shadow .15s}
+  .tile:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(11,42,74,.14)}
+  .tile .ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+  .tile .t{font-weight:700;font-size:17px;line-height:1.25}
+  .tile .d{font-size:14px;color:var(--muted)}
+  .tile .c{font-size:13px;font-weight:600;color:var(--muted);margin-top:auto}
+  .tile[aria-current="page"]{border:2px solid var(--navy);box-shadow:0 14px 34px rgba(11,42,74,.16)}
+  .tile[aria-current="page"] .c{color:var(--orange-ink)}
+  .notice{margin-top:20px;background:var(--orange-soft);border:1px solid #F3CFAE;color:#6B3A0B;border-radius:12px;padding:14px 18px;font-size:15px;display:none}
+  .notice.show{display:block}
+
+  /* Section heads */
+  section.block{margin-top:56px}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  .head h2{font-size:30px;margin:0;line-height:1.15}
+  .head p{margin:6px 0 0;color:var(--muted);font-size:16px}
+
+  /* Quick videos */
+  .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .qcard{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line);text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:box-shadow .15s, transform .15s}
+  .qcard:hover{box-shadow:0 12px 30px rgba(11,42,74,.12);transform:translateY(-2px)}
+  .qcard .body{padding:16px 18px 18px}
+  .qcard .t{font-weight:700;font-size:17px;line-height:1.3}
+  .qcard .o{font-size:14px;color:var(--muted);margin-top:4px}
+
+  /* Media */
+  .media{position:relative;aspect-ratio:16/9;background:var(--navy-2);overflow:hidden}
+  .media img{width:100%;height:100%;object-fit:cover}
+  .media .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(224,122,47,.95);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .media .dur{position:absolute;right:10px;bottom:10px;background:rgba(10,20,30,.82);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px}
+  .media.panel{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;aspect-ratio:16/7}
+  .media.panel .org{font-size:13px;font-weight:600;opacity:.85;padding:0 16px;text-align:center}
+  .media.panel .big{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center}
+  .lib .media{aspect-ratio:16/7}
+
+  /* Expert recs */
+  .recs{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .recs summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;font-weight:700;font-size:18px}
+  .recs summary::-webkit-details-marker{display:none}
+  .recs summary .sub{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
+  .recs summary .pm{flex:none;width:36px;height:36px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--navy);transition:transform .2s}
+  .recs[open] summary .pm{transform:rotate(45deg)}
+  .recs ol{margin:0;padding:4px 24px 24px 24px;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 32px;counter-reset:r}
+  .recs li{counter-increment:r;display:flex;gap:12px;font-size:15px;color:#2C3744}
+  .recs li::before{content:counter(r);flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+  /* Toolbar */
+  .toolbar{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:16px}
+  .row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .search{position:relative;flex:1 1 360px}
+  .search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%)}
+  .search input{width:100%;height:52px;border:1.5px solid #C6CFD8;border-radius:999px;padding:0 18px 0 48px;font-size:16px;font-family:inherit;background:#FAFBFC}
+  .search input:focus{border-color:var(--navy);background:#fff;outline:none}
+  .seg{display:inline-flex;background:var(--bg);border-radius:999px;padding:4px;gap:2px}
+  .seg button{border:0;background:transparent;font-family:inherit;font-size:15px;font-weight:600;color:var(--muted);padding:0 18px;min-height:44px;border-radius:999px;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+  .lbl{font-size:14px;font-weight:600;color:var(--muted);margin-right:4px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1.5px solid #C6CFD8;background:#fff;font-family:inherit;font-size:14px;font-weight:500;color:var(--ink);min-height:40px;padding:0 14px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .chip:hover{border-color:var(--navy)}
+  .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .count{font-size:15px;color:var(--muted)}
+  .count strong{color:var(--ink)}
+  .clear{background:none;border:0;color:var(--blue-ink);font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
+
+  /* Library */
+  .group{margin-top:40px}
+  .ghead{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .ghead .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+  .ghead h3{margin:0;font-size:22px;line-height:1.2}
+  .ghead h3 span{font-family:Inter,sans-serif;font-size:15px;font-weight:500;color:var(--muted)}
+  .ghead p{margin:2px 0 0;font-size:15px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s, transform .15s}
+  .card:hover{box-shadow:0 12px 30px rgba(11,42,74,.12);transform:translateY(-2px)}
+  .card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+  .tag.p{background:var(--blue-soft);color:var(--blue-ink)}
+  .tag.c{background:var(--orange-soft);color:var(--orange-ink)}
+  .tag.b{background:var(--teal-soft);color:var(--teal-ink)}
+  .card h4{margin:2px 0 0;font-size:17px;line-height:1.3}
+  .card .org{font-size:13px;color:var(--muted);margin:0}
+  .card .desc{font-size:15px;color:#2C3744;margin:0;flex:1}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .go{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:0 16px;min-height:42px;border-radius:999px}
+  .go:hover{background:var(--navy-2)}
+  .copy{background:#fff;border:1.5px solid #C6CFD8;color:var(--ink);font:500 14px Inter,sans-serif;padding:0 14px;min-height:42px;border-radius:999px;cursor:pointer}
+  .copy:hover{border-color:var(--navy)}
+  .empty{background:#fff;border:1.5px dashed #C6CFD8;border-radius:18px;padding:40px;text-align:center;color:var(--muted);margin-top:24px;display:none}
+
+  /* Footer */
+  footer{background:var(--navy);color:#CFDCEA;margin-top:80px}
+  footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;padding-top:48px;padding-bottom:48px}
+  footer h2{color:#fff;font-size:22px;margin:0 0 10px}
+  footer p{margin:0 0 10px;font-size:15px}
+  footer .btns{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+  .mock-banner{background:#FFF7D6;color:#5C4A00;text-align:center;font-size:14px;padding:8px 16px;border-bottom:1px solid #EEDC8F}
+
+  @media (max-width: 980px){
+    .hero .wrap{grid-template-columns:1fr;padding-bottom:110px}
+    .tiles-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .quick{grid-template-columns:1fr}
+    .recs ol{grid-template-columns:1fr}
+    footer .wrap{grid-template-columns:1fr}
+  }
+  @media (max-width: 560px){
+    .wrap{padding:0 18px}
+    .hero h1{font-size:38px}
+    .tiles-grid{grid-template-columns:1fr}
+    .logos .divider{display:none}
+    .logos{gap:14px}
+    .stat .n{font-size:36px}
+  }
+</style>
+</head>
+<body>
+
+<div class="mock-banner">Mockup of a redesigned toolkit site. Only the Education and information section is filled in.</div>
+
+<header class="brandbar">
+  <div class="wrap">
+    <div class="logos">
+      <img src="unimelb-logo.png" alt="University of Melbourne logo" data-fallback="University of Melbourne logo">
+      <span class="divider" aria-hidden="true"></span>
+      <img class="oarsi" src="oarsi-logo.png" alt="OARSI logo" data-fallback="OARSI logo">
+    </div>
+    <nav aria-label="Site">
+      <a href="#library">Find a resource</a>
+      <a href="#about">About</a>
+      <a href="#suggest">Suggest a resource</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="deco" viewBox="0 0 620 620" aria-hidden="true">
+    <circle cx="310" cy="310" r="300" fill="none" stroke="#1E4A78" stroke-width="2"/>
+    <circle cx="310" cy="310" r="230" fill="none" stroke="#1E4A78" stroke-width="2"/>
+    <circle cx="310" cy="310" r="160" fill="none" stroke="#E07A2F" stroke-width="2" stroke-dasharray="6 10"/>
+    <circle cx="310" cy="310" r="90" fill="none" stroke="#1E4A78" stroke-width="2"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">OARSI Rehabilitation Discussion Group</span>
+      <h1 class="serif">Hip and knee osteoarthritis exercise toolkit</h1>
+      <p class="lead">Free, quality-checked resources to help you deliver exercise care, and to share with your patients. Find the right one in seconds.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-orange" href="#library">Find a resource
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#quick">Short videos for patients</a>
+      </div>
+    </div>
+    <div class="stats" aria-label="Toolkit at a glance">
+      <div class="stat"><div class="n">64</div><div class="l">resources in the toolkit</div></div>
+      <div class="stat"><div class="n">147</div><div class="l">resources screened to find them</div></div>
+      <div class="stat"><div class="n">11</div><div class="l">expert reviewers</div></div>
+      <div class="stat"><div class="n">≥4<span>/5</span></div><div class="l">quality score needed to get in</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap tiles">
+  <nav class="tiles-grid" aria-label="Toolkit sections" id="tiles"></nav>
+  <div class="notice" id="notice" role="status">This mockup only fills in Education and information. The other three sections would use the same layout.</div>
+</div>
+
+<main class="wrap">
+
+  <section class="block" id="quick" aria-labelledby="quick-h">
+    <div class="head">
+      <div>
+        <h2 id="quick-h" class="serif">In a consult? Start here</h2>
+        <p>Three short videos you can send to a patient. All under 10 minutes.</p>
+      </div>
+    </div>
+    <div class="quick" id="quickGrid"></div>
+  </section>
+
+  <section class="block" aria-label="Expert recommendations">
+    <details class="recs">
+      <summary>
+        <span>What the experts recommend for education
+          <span class="sub">11 recommendations from the OARSI Rehabilitation Discussion Group</span>
+        </span>
+        <span class="pm" aria-hidden="true">+</span>
+      </summary>
+      <ol>
+        <li>Offer education and advice to everyone with OA.</li>
+        <li>Help people make sense of their OA from their own perspective.</li>
+        <li>Use positive language that doesn't make exercise sound risky.</li>
+        <li>Explain why daily physical activity matters for long-term health.</li>
+        <li>Explain the role of exercise in OA treatment.</li>
+        <li>Explain that exercise improves pain and function.</li>
+        <li>Stress that benefits depend on keeping it up, like an ongoing medicine.</li>
+        <li>Explain that exercise doesn't damage joints, and short-term pain isn't harm.</li>
+        <li>Help people tell a flare-up apart from normal post-exercise soreness.</li>
+        <li>Address fears about exercise.</li>
+        <li>Correct misconceptions about safety, pain and effectiveness.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section class="block" id="library" aria-labelledby="lib-h">
+    <div class="head">
+      <div>
+        <h2 id="lib-h" class="serif">Education and information resources</h2>
+        <p>Search, or filter by who it's for and what format you need.</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="row">
+        <label class="search">
+          <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search resources</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#56616E" stroke-width="2"/><path d="M20 20l-4-4" stroke="#56616E" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="q" type="search" placeholder="Try 'running', 'booklet' or 'video'">
+        </label>
+        <div class="row" style="gap:10px">
+          <span class="lbl" id="aud-l">For</span>
+          <div class="seg" role="group" aria-labelledby="aud-l" id="aud"></div>
+        </div>
+      </div>
+      <div class="row" style="justify-content:space-between">
+        <div class="row" style="gap:10px">
+          <span class="lbl" id="fmt-l">Format</span>
+          <div class="chips" role="group" aria-labelledby="fmt-l" id="fmt"></div>
+        </div>
+        <div class="row" style="gap:12px">
+          <span class="count" id="count" role="status"></span>
+          <button class="clear" id="clear" hidden>Clear filters</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lib" id="lib"></div>
+    <div class="empty" id="empty">No resources match. Try another word or clear the filters.</div>
+  </section>
+</main>
+
+<footer id="about">
+  <div class="wrap">
+    <div>
+      <h2 class="serif">About this toolkit</h2>
+      <p>Built by the OARSI Rehabilitation Discussion Group, hosted by the Centre for Health, Exercise and Sports Medicine at the University of Melbourne.</p>
+      <p>Resources were found through a structured search of Google, Bing, YouTube, app stores and AI tools, then appraised by at least two reviewers against seven quality criteria.</p>
+      <p>Links last checked: [DATE]</p>
+    </div>
+    <div class="btns" id="suggest">
+      <a class="btn btn-orange" href="#suggest">Suggest a resource</a>
+      <a class="btn btn-ghost" href="https://q.surveys.unimelb.edu.au/jfe/form/SV_1ZwrqKlDuUD9OPs" target="_blank" rel="noopener">Give feedback (1-minute survey)</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Logos: show a labelled placeholder if the image file isn't there
+  document.querySelectorAll('img[data-fallback]').forEach(function(img){
+    function swap(){
+      var s = document.createElement('span');
+      s.className = 'logo-fallback';
+      s.textContent = img.getAttribute('data-fallback');
+      img.replaceWith(s);
+    }
+    if (img.complete && img.naturalWidth === 0) swap(); else img.addEventListener('error', swap);
+  });
+
+  var ICON = {
+    'Website': '<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="CUR" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" stroke="CUR" stroke-width="1.8"/></svg>',
+    'PDF / booklet': '<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M6 3h8l4 4v14H6z" stroke="CUR" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v4h4M9 12h6M9 16h6" stroke="CUR" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    'Course / program': '<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M2 9l10-5 10 5-10 5z" stroke="CUR" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 11v5c2 2 10 2 12 0v-5" stroke="CUR" stroke-width="1.8"/></svg>',
+    'Questionnaire': '<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="14" height="17" rx="2" stroke="CUR" stroke-width="1.8"/><path d="M9 4h6v3H9zM8.5 12l1.5 1.5 3-3M8.5 17h7" stroke="CUR" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    'Video': '<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="CUR" stroke-width="1.8"/><path d="M10 9v6l5-3z" fill="CUR"/></svg>'
+  };
+  var PANEL = {
+    'Website': ['#E5EEF9', '#1D4F91'],
+    'PDF / booklet': ['#FDEFE3', '#A34B0C'],
+    'Course / program': ['#E3F3F0', '#0F5F54'],
+    'Questionnaire': ['#EFEAF8', '#5B3D99'],
+    'Video': ['#DCE6F2', '#0B2A4A']
+  };
+  function icon(fmt, color){ return ICON[fmt].replace(/CUR/g, color); }
+
+  var RES = [
+    { id:1, g:'programs', t:'Taking control of your hip and knee osteoarthritis', org:'University of Melbourne (FutureLearn)', d:'Free 4-week online course for people with OA on understanding and managing their condition.', fmt:'Course / program', aud:'p', len:'4 weeks', url:'https://www.futurelearn.com/courses/taking-control-hip-and-knee-osteoarthritis', cta:'Start the course' },
+    { id:2, g:'understand', t:'Osteoarthritis information video', org:'University of Melbourne', d:'Explains what OA is and how lifestyle changes help manage it.', fmt:'Video', aud:'p', len:'12 min', yt:'o8ZJN56aSic', url:'https://www.youtube.com/watch?v=o8ZJN56aSic', cta:'Watch video' },
+    { id:3, g:'understand', t:'Osteoarthritis educational videos', org:'CHESM, University of Melbourne', d:'Short clips with experts and people living with OA on the condition and lifestyle management.', fmt:'Video', aud:'p', len:'', url:'https://healthsciences.unimelb.edu.au/departments/physiotherapy/chesm/video-library/education/osteoarthritis-educational-videos', cta:'Watch videos' },
+    { id:4, g:'understand', t:'Keele osteoarthritis resources', org:'Keele University', d:'Guidebook, leaflets and an animated video on managing OA.', fmt:'PDF / booklet', aud:'p', len:'', url:'https://www.keele.health/osteoarthritis-resources/', cta:'View resources' },
+    { id:5, g:'clinician', t:'Quality care standards for hip and knee OA', org:'Alberta Bone and Joint Institute', d:'Care standards toolkit, including the core treatment standard for exercise and physical activity.', fmt:'Website', aud:'c', len:'', url:'https://toolkit.albertaboneandjoint.com/osteoarthritis/individual-standards-toolkit-introduction/standard-5-core-treatment-2-exercise-and-physical-activity/', cta:'Open website' },
+    { id:6, g:'exercise', t:'Exercising with osteoarthritis (infographic)', org:'World Physiotherapy', d:'One-page infographic on exercise for OA. Easy to print or send.', fmt:'PDF / booklet', aud:'p', len:'1 page', url:'https://world.physio/sites/default/files/2022-06/WPTD2022-InfoSheet2-A4-Final-v1.pdf', cta:'Download PDF' },
+    { id:7, g:'programs', t:'painTRAINER', org:'painTRAINER', d:'Interactive 8-week online program for learning to manage chronic pain.', fmt:'Course / program', aud:'p', len:'8 weeks', url:'https://www.paintrainer.org', cta:'Open program' },
+    { id:8, g:'culture', t:'Staying moving, staying strong', org:'Arthritis Australia', d:'OA resources made for Aboriginal and Torres Strait Islander peoples.', fmt:'Website', aud:'p', len:'', url:'https://arthritisaustralia.com.au/managing-arthritis/staying-moving-staying-strong/', cta:'Open website' },
+    { id:9, g:'clinician', t:'Osteoarthritis Knowledge Scale (OAKS)', org:'University of Otago, Wellington', d:'Questionnaire measuring knowledge about hip or knee OA, based on international consensus.', fmt:'Questionnaire', aud:'c', len:'', url:'https://www.otago.ac.nz/wellington/departments/primaryhealthcaregeneralpractice/research/osteoarthritis-knowledge-scale-oaks', cta:'Get the questionnaire' },
+    { id:10, g:'understand', t:'Osteoarthritis self-management', org:'Arthritis Society Canada', d:'Covers the main parts of self-managing OA in one place.', fmt:'Website', aud:'p', len:'', url:'https://arthritis.ca/about-arthritis/arthritis-types-(a-z)/types/osteoarthritis/osteoarthritis-self-management', cta:'Open website' },
+    { id:11, g:'exercise', t:'Introduction to exercise for osteoarthritis', org:'Arthritis Society Canada', d:'Videos on OA and exercise, with follow-along programs for the hip, knee and shoulder.', fmt:'Video', aud:'p', len:'', url:'https://arthritis.ca/living-well/2020/introduction-to-exercise-for-osteoarthritis', cta:'Watch videos' },
+    { id:12, g:'exercise', t:'Physical activity and exercise', org:'Arthritis Australia', d:'Practical information on staying active with OA.', fmt:'Website', aud:'p', len:'', url:'https://arthritisaustralia.com.au/managing-arthritis/living-with-arthritis/physical-activity-and-exercise/', cta:'Open website' },
+    { id:13, g:'exercise', t:'Exercise Right: arthritis', org:'Exercise and Sports Science Australia', d:'How exercise helps with OA and what kinds to do.', fmt:'Website', aud:'p', len:'', url:'https://exerciseright.com.au/arthritis/', cta:'Open website' },
+    { id:14, g:'exercise', t:'My Knee self-management toolkit', org:'TREK, La Trobe University', d:'Knee OA toolkit on exercise and other treatments, useful for both patients and clinicians.', fmt:'Website', aud:'b', len:'', url:'https://myknee.trekeducation.org/exercise-and-physical-activity/', cta:'Open website' },
+    { id:15, g:'exercise', t:'Stay active', org:'Osteoarthritis Action Alliance', d:'Overview of the different types of exercise for OA.', fmt:'Website', aud:'p', len:'', url:'https://oaaction.unc.edu/active-living/', cta:'Open website' },
+    { id:16, g:'exercise', t:'Running and osteoarthritis (infographic)', org:'World Physiotherapy', d:'One-page infographic answering common questions about running with OA.', fmt:'PDF / booklet', aud:'p', len:'1 page', url:'https://world.physio/sites/default/files/2022-06/WPTD2022-InfoSheet4-A4-Final-v1.pdf', cta:'Download PDF' },
+    { id:18, g:'exercise', t:'Arthritis at home: exercise guide', org:'Arthritis Research Canada', d:'Guide to exercising at home with arthritis.', fmt:'Website', aud:'p', len:'', url:'https://www.arthritisresearch.ca/arthritis-at-home-exercise-guide/', cta:'Open website' },
+    { id:19, g:'understand', t:'Arthritis', org:'Centers for Disease Control and Prevention', d:'General information on arthritis and how it is treated.', fmt:'Website', aud:'p', len:'', url:'https://www.cdc.gov/arthritis/prevention/index.html', cta:'Open website' },
+    { id:20, g:'exercise', t:'Role of exercise in arthritis management', org:'Johns Hopkins Arthritis Center', d:'Why exercise matters in arthritis and how to prescribe it.', fmt:'Website', aud:'b', len:'', url:'https://www.hopkinsarthritis.org/patient-corner/disease-management/role-of-exercise-in-arthritis-management/', cta:'Open website' },
+    { id:21, g:'understand', t:'Arthritis and exercise (beyond the basics)', org:'UpToDate patient education', d:'Patient-level explanation of exercise for arthritis.', fmt:'Website', aud:'p', len:'', url:'https://www.uptodate.com/contents/arthritis-and-exercise-beyond-the-basics', cta:'Open website' },
+    { id:22, g:'exercise', t:'Keep moving booklet', org:'Versus Arthritis', d:'Exercise booklet with a diary and goal-setting pages patients can fill in.', fmt:'PDF / booklet', aud:'p', len:'', url:'https://www.versusarthritis.org/media/23930/keep-moving-information-booklet.pdf', cta:'Download PDF' },
+    { id:23, g:'exercise', t:'Benefits and types of exercise', org:'Arthritis Research Canada', d:'Why exercise helps, which types to try, and common barriers.', fmt:'Video', aud:'p', len:'7 min', yt:'3YS-IjNtfWk', url:'https://www.youtube.com/watch?v=3YS-IjNtfWk', cta:'Watch video' },
+    { id:24, g:'exercise', t:'GLA:D exercise program for OA', org:'GLA:D Australia', d:'What the GLA:D education and exercise program involves.', fmt:'Video', aud:'b', len:'4 min', yt:'B2XMszQP_pY', url:'https://www.youtube.com/watch?v=B2XMszQP_pY', cta:'Watch video' },
+    { id:25, g:'exercise', t:'Why staying active matters', org:'Versus Arthritis', d:'Short explainer on why keeping active helps with OA.', fmt:'Video', aud:'p', len:'2.5 min', yt:'Txn9Lp-3yhw', url:'https://www.youtube.com/watch?v=Txn9Lp-3yhw', cta:'Watch video' },
+    { id:26, g:'clinician', t:'Exercise for OA: evidence and practice gaps', org:'Musculoskeletal Australia', d:'Lecture by a physiotherapist on the evidence for exercise and the gap between evidence and practice.', fmt:'Video', aud:'c', len:'60 min', yt:'WFJAjiPP1B0', url:'https://www.youtube.com/watch?v=WFJAjiPP1B0', cta:'Watch lecture' },
+    { id:27, g:'exercise', t:'Exercise and physical activity for knee OA', org:'JointPain.ie, University of Limerick', d:'Information and resources on exercise for knee OA.', fmt:'Website', aud:'p', len:'', url:'https://jointpain.ie/for-patients/knee-pain/knee-osteoarthritis/understanding-treatments-knee/exercise-and-physical-activity/', cta:'Open website' }
+  ];
+
+  var GI = {
+    understand: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="CUR" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="CUR" stroke-width="2" stroke-linecap="round"/></svg>',
+    exercise: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="14" cy="4.5" r="2" stroke="CUR" stroke-width="2"/><path d="M8 21l3-6 3 2v4M6 11l3-3 4 1 3 3 3 1M11 15l1-6" stroke="CUR" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    programs: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="13" rx="2" stroke="CUR" stroke-width="2"/><path d="M8 21h8M12 17v4" stroke="CUR" stroke-width="2" stroke-linecap="round"/></svg>',
+    culture: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="8" cy="8" r="3" stroke="CUR" stroke-width="2"/><circle cx="16.5" cy="9" r="2.5" stroke="CUR" stroke-width="2"/><path d="M2.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6M14 14.5c.8-.3 1.6-.5 2.5-.5 2.5 0 4.5 2.2 4.5 5" stroke="CUR" stroke-width="2" stroke-linecap="round"/></svg>',
+    clinician: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 3v6a5 5 0 0 0 10 0V3M6 3H4M16 3h2M11 14v2a4 4 0 0 0 8 0v-3" stroke="CUR" stroke-width="2" stroke-linecap="round"/><circle cx="19" cy="11" r="2" stroke="CUR" stroke-width="2"/></svg>'
+  };
+  var GROUPS = [
+    { id:'understand', title:'Understanding osteoarthritis', desc:'What OA is and how to manage it day to day.', bg:'#E5EEF9', fg:'#1D4F91' },
+    { id:'exercise', title:'Why and how to exercise', desc:'Benefits of exercise, what to do, and staying active.', bg:'#FDEFE3', fg:'#A34B0C' },
+    { id:'programs', title:'Online courses and programs', desc:'Structured programs people can work through at home.', bg:'#E3F3F0', fg:'#0F5F54' },
+    { id:'culture', title:'Culturally specific resources', desc:'Made for particular communities.', bg:'#EFEAF8', fg:'#5B3D99' },
+    { id:'clinician', title:'For clinicians: standards, measures and learning', desc:'Care standards, outcome measures and professional development.', bg:'#E8ECF1', fg:'#0B2A4A' }
+  ];
+  var AUD = { p:'For patients', c:'For clinicians', b:'Patients and clinicians' };
+  var TABS = [
+    { id:'edu', t:'Education and information', d:'Explaining OA and why exercise helps', n:27, bg:'#E5EEF9', fg:'#1D4F91', i:'understand' },
+    { id:'assess', t:'Assessment and monitoring', d:'Measures to track progress', n:16, bg:'#EFEAF8', fg:'#5B3D99', i:'clinician' },
+    { id:'rx', t:'Exercise prescription', d:'Programs, dosing and progression', n:11, bg:'#FDEFE3', fg:'#A34B0C', i:'exercise' },
+    { id:'adh', t:'Exercise adherence', d:'Helping people keep it up', n:7, bg:'#E3F3F0', fg:'#0F5F54', i:'programs' }
+  ];
+  var FORMATS = ['All', 'Video', 'Website', 'PDF / booklet', 'Course / program', 'Questionnaire'];
+  var AUDS = [['all','Everyone'], ['p','My patient'], ['c','Me (clinician)']];
+
+  var state = { q:'', aud:'all', fmt:'All', tab:'edu' };
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function media(r, big){
+    if (r.yt) {
+      return '<div class="media"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + r.yt + '/hqdefault.jpg" onerror="this.remove()">' +
+        '<span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span>' +
+        (r.len ? '<span class="dur">' + esc(r.len) + '</span>' : '') + '</div>';
+    }
+    var p = PANEL[r.fmt];
+    var iconColor = p[1];
+    return '<div class="media panel" style="background:' + p[0] + ';color:' + p[1] + '">' +
+      '<span class="big">' + icon(r.fmt, iconColor) + '</span>' +
+      '<span class="org">' + esc(r.org) + '</span></div>';
+  }
+
+  function renderTiles(){
+    document.getElementById('tiles').innerHTML = TABS.map(function(t){
+      return '<button class="tile" data-tab="' + t.id + '"' + (t.id === state.tab ? ' aria-current="page"' : '') + '>' +
+        '<span class="ic" style="background:' + t.bg + '">' + GI[t.i].replace(/CUR/g, t.fg) + '</span>' +
+        '<span class="t">' + t.t + '</span><span class="d">' + t.d + '</span>' +
+        '<span class="c">' + t.n + ' resources' + (t.id === state.tab ? ' · You are here' : '') + '</span></button>';
+    }).join('');
+    document.getElementById('notice').classList.toggle('show', state.tab !== 'edu');
+  }
+
+  function renderQuick(){
+    document.getElementById('quickGrid').innerHTML = [25, 24, 23].map(function(id){
+      var r = RES.filter(function(x){ return x.id === id; })[0];
+      return '<a class="qcard" href="' + r.url + '" target="_blank" rel="noopener">' + media(r) +
+        '<div class="body"><div class="t">' + esc(r.t) + '</div><div class="o">' + esc(r.org) + ' · ' + esc(r.len) + '</div></div></a>';
+    }).join('');
+  }
+
+  function renderControls(){
+    document.getElementById('aud').innerHTML = AUDS.map(function(a){
+      return '<button data-aud="' + a[0] + '" aria-pressed="' + (state.aud === a[0]) + '">' + a[1] + '</button>';
+    }).join('');
+    document.getElementById('fmt').innerHTML = FORMATS.map(function(f){
+      var ic = f === 'All' ? '' : icon(f, state.fmt === f ? '#FFFFFF' : '#56616E').replace('width="28" height="28"', 'width="16" height="16"');
+      return '<button class="chip" data-fmt="' + f + '" aria-pressed="' + (state.fmt === f) + '">' + ic + f + '</button>';
+    }).join('');
+  }
+
+  function renderLib(){
+    var q = state.q.trim().toLowerCase();
+    var hits = RES.filter(function(r){
+      return (state.aud === 'all' || r.aud === state.aud || r.aud === 'b') &&
+        (state.fmt === 'All' || r.fmt === state.fmt) &&
+        (!q || (r.t + ' ' + r.org + ' ' + r.d + ' ' + r.fmt).toLowerCase().indexOf(q) > -1);
+    });
+    var html = GROUPS.map(function(g){
+      var items = hits.filter(function(r){ return r.g === g.id; });
+      if (!items.length) return '';
+      return '<div class="group"><div class="ghead"><span class="ic" style="background:' + g.bg + '">' + GI[g.id].replace(/CUR/g, g.fg) + '</span>' +
+        '<div><h3 class="serif">' + g.title + ' <span>(' + items.length + ')</span></h3><p>' + g.desc + '</p></div></div>' +
+        '<div class="grid">' + items.map(function(r){
+          var cta = r.cta + (r.fmt === 'Video' && r.len ? ' · ' + r.len : '');
+          return '<article class="card">' + media(r) + '<div class="body">' +
+            '<div class="tags"><span class="tag ' + r.aud + '">' + AUD[r.aud] + '</span>' +
+            (r.len && !r.yt ? '<span class="tag" style="background:#EEF1F4;color:#3A4552">' + esc(r.len) + '</span>' : '') + '</div>' +
+            '<h4>' + esc(r.t) + '</h4><p class="org">' + esc(r.org) + '</p><p class="desc">' + esc(r.d) + '</p>' +
+            '<div class="actions"><a class="go" href="' + r.url + '" target="_blank" rel="noopener">' + esc(cta) +
+            ' <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>' +
+            '<button class="copy" data-url="' + r.url + '">Copy link</button></div></div></article>';
+        }).join('') + '</div></div>';
+    }).join('');
+    document.getElementById('lib').innerHTML = html;
+    document.getElementById('empty').style.display = hits.length ? 'none' : 'block';
+    document.getElementById('count').innerHTML = 'Showing <strong>' + hits.length + '</strong> of ' + RES.length;
+    document.getElementById('clear').hidden = !(q || state.aud !== 'all' || state.fmt !== 'All');
+  }
+
+  function all(){ renderTiles(); renderControls(); renderLib(); }
+
+  document.getElementById('q').addEventListener('input', function(e){ state.q = e.target.value; renderLib(); });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.tab) { state.tab = b.dataset.tab; renderTiles(); }
+    else if (b.dataset.aud) { state.aud = b.dataset.aud; renderControls(); renderLib(); }
+    else if (b.dataset.fmt) { state.fmt = b.dataset.fmt; renderControls(); renderLib(); }
+    else if (b.id === 'clear') { state.q = ''; state.aud = 'all'; state.fmt = 'All'; document.getElementById('q').value = ''; renderControls(); renderLib(); }
+    else if (b.classList.contains('copy')) {
+      var url = b.dataset.url;
+      try {
+        navigator.clipboard.writeText(url).then(function(){
+          b.textContent = 'Link copied';
+          setTimeout(function(){ b.textContent = 'Copy link'; }, 1800);
+        }).catch(function(){});
+      } catch (err) {}
+    }
+  });
+
+  renderQuick();
+  all();
+})();
+</script>
+</body>
+</html>
