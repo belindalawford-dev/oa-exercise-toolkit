@@ -3,497 +3,700 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hip and knee osteoarthritis exercise toolkit (mockup)</title>
+<title>Hip and knee osteoarthritis exercise toolkit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;700;800&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#0B2A4A; --navy-2:#123A63; --ink:#16202C; --muted:#56616E; --line:#DCE2E8;
-    --bg:#F4F6F8; --orange:#E07A2F; --orange-ink:#A34B0C; --orange-soft:#FDEFE3;
-    --blue-soft:#E5EEF9; --blue-ink:#1D4F91; --teal:#1F8A7A; --teal-soft:#E3F3F0; --teal-ink:#0F5F54;
-    --purple-soft:#EFEAF8; --purple-ink:#5B3D99;
+    --bg:#FAF8F3; --mint:#E7EFF3; --mint-2:#D4E3E9; --teal:#285E77; --teal-d:#204C62;
+    --navy:#22364A; --ink:#1B2740; --muted:#5B6578; --line:#DCE3E5;
+    --coral:#B85C4D; --coral-d:#873C31; --coral-soft:#F8E8E2; --yellow:#E9B85E; --yellow-soft:#F7EBCF;
+    --blue-soft:#E2F0E9; --blue-d:#30675C; --violet-soft:#EEE9FA; --violet-d:#5A3F9E;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
-  a{color:var(--blue-ink)}
-  img{display:block}
-  :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-  .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
-  .serif{font-family:Fraunces,Georgia,serif;letter-spacing:-0.01em}
+  body{margin:0;font-family:"Work Sans",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:16px}
+  h1,h2,h3,h4,p{margin:0}
+  a{color:var(--teal-d)}
+  :focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:4px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-  /* Brand bar */
-  .brandbar{background:#fff;border-bottom:1px solid var(--line)}
-  .brandbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
-  .logos{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
-  .logos img{height:60px;width:auto}
-  .logos img.oarsi{height:46px}
-  .logos .divider{width:1px;height:44px;background:var(--line)}
-  .logo-fallback{display:inline-flex;align-items:center;height:52px;padding:0 16px;border:1.5px dashed #AEB8C2;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted);background:#FAFBFC}
-  .brandbar nav{display:flex;gap:24px;font-size:15px;font-weight:500}
-  .brandbar nav a{color:var(--ink);text-decoration:none}
-  .brandbar nav a:hover{color:var(--orange-ink)}
+  /* top bar */
+  .top{background:#fff;border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+  .logos{display:flex;align-items:center;gap:22px}
+  .logos img{height:54px;width:auto;display:block}
+  .logos img.oarsi{height:40px}
+  .logo-fallback{display:inline-flex;align-items:center;height:46px;padding:0 14px;border:1.5px dashed #B9BEC7;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted)}
+  .top nav{display:flex;gap:22px;font-size:15px;font-weight:600}
+  .top nav a{color:var(--navy);text-decoration:none}
+  .top nav a:hover{color:var(--teal)}
 
-  /* Hero */
-  .hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
-  .hero .deco{position:absolute;right:-120px;top:-140px;width:620px;height:620px;opacity:.5;pointer-events:none}
-  .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;padding-top:64px;padding-bottom:120px;align-items:center}
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#F6B37A}
-  .eyebrow::before{content:"";width:24px;height:2px;background:var(--orange)}
-  .hero h1{font-size:52px;line-height:1.05;margin:16px 0 18px;font-weight:700}
-  .hero p.lead{font-size:19px;color:#CFDCEA;margin:0 0 30px;max-width:600px}
-  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
-  .btn-orange{background:var(--orange);color:#fff}
-  .btn-orange:hover{background:#C9661D}
-  .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
-  .btn-ghost:hover{border-color:#fff}
-  .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  .stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:22px 22px 20px}
-  .stat .n{font-size:46px;font-weight:700;line-height:1;color:#fff}
-  .stat .n span{color:var(--orange)}
-  .stat .l{font-size:14px;color:#CFDCEA;margin-top:8px}
+  /* hero */
+  .hero{background:var(--mint);position:relative;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:56px;padding-bottom:56px;position:relative}
+  .blob{position:absolute;border-radius:50%;pointer-events:none}
+  .kicker{display:inline-block;background:#fff;color:var(--teal-d);font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px}
+  .hero h1{font-size:46px;line-height:1.1;font-weight:800;color:var(--navy);margin:18px 0 16px;letter-spacing:-0.02em}
+  .hero h1 em{font-style:normal;color:var(--teal);box-shadow:inset 0 -0.32em 0 var(--yellow)}
+  .hero .lead{font-size:18px;color:#34405A;max-width:520px}
+  .findbox{margin-top:26px;display:flex;background:#fff;border-radius:16px;padding:6px;box-shadow:0 8px 24px rgba(20,40,75,.10);max-width:520px}
+  .findbox input{flex:1;min-width:0;border:0;background:transparent;font:500 16px "Work Sans",sans-serif;padding:0 14px;height:48px;color:var(--ink)}
+  .findbox input:focus{outline:none}
+  .findbox button{border:0;background:var(--teal);color:#fff;font:700 15px "Work Sans",sans-serif;padding:0 22px;border-radius:12px;cursor:pointer;min-height:48px}
+  .findbox button:hover{background:var(--teal-d)}
+  .hero .note{margin-top:14px;font-size:14px;color:var(--muted)}
 
-  /* Section tiles */
-  .tiles{margin-top:-72px;position:relative;z-index:2}
-  .tiles-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-  .tile{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer;box-shadow:0 10px 30px rgba(11,42,74,.08);display:flex;flex-direction:column;gap:10px;transition:transform .15s, box-shadow .15s}
-  .tile:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(11,42,74,.14)}
-  .tile .ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center}
-  .tile .t{font-weight:700;font-size:17px;line-height:1.25}
-  .tile .d{font-size:14px;color:var(--muted)}
-  .tile .c{font-size:13px;font-weight:600;color:var(--muted);margin-top:auto}
-  .tile[aria-current="page"]{border:2px solid var(--navy);box-shadow:0 14px 34px rgba(11,42,74,.16)}
-  .tile[aria-current="page"] .c{color:var(--orange-ink)}
-  .notice{margin-top:20px;background:var(--orange-soft);border:1px solid #F3CFAE;color:#6B3A0B;border-radius:12px;padding:14px 18px;font-size:15px;display:none}
-  .notice.show{display:block}
+  /* hero data graphic */
+  .viz{position:relative;background:#fff;border-radius:28px;padding:26px 26px 22px;box-shadow:0 14px 40px rgba(20,40,75,.10)}
+  .viz .vt{font-size:14px;font-weight:700;color:var(--muted);margin-bottom:16px}
+  .bars{display:flex;flex-direction:column;gap:12px}
+  .bar{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:12px;border:0;background:none;padding:0;font-family:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+  .bar .n{font-size:28px;font-weight:800;color:var(--navy);line-height:1;text-align:right}
+  .bar .track{display:block}
+  .bar .fill{display:flex;align-items:center;min-height:46px;border-radius:12px;padding:0 14px;font-size:14px;font-weight:700;white-space:nowrap;transition:transform .15s}
+  .bar:hover .fill{transform:translateX(4px)}
+  .badge{position:absolute;right:-14px;top:-22px;background:var(--navy);color:#fff;border-radius:18px;padding:12px 16px;font-size:13px;font-weight:600;line-height:1.25;box-shadow:0 10px 24px rgba(20,40,75,.25)}
+  .badge b{display:block;font-size:24px;font-weight:800;color:var(--yellow)}
+  .heroimg{display:block;width:100%;max-height:230px;object-fit:contain;margin-bottom:14px}
 
-  /* Section heads */
-  section.block{margin-top:56px}
-  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-  .head h2{font-size:30px;margin:0;line-height:1.15}
-  .head p{margin:6px 0 0;color:var(--muted);font-size:16px}
+  /* section tabs */
+  .tabsbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+  .tab{flex:none;border:1.5px solid var(--line);background:#fff;font:600 15px "Work Sans",sans-serif;color:var(--navy);padding:0 16px;min-height:44px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+  .tab .dot{width:10px;height:10px;border-radius:50%}
+  .tab:hover{border-color:var(--teal)}
+  .tab[aria-current="page"]{background:var(--navy);border-color:var(--navy);color:#fff}
 
-  /* Quick videos */
-  .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-  .qcard{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line);text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:box-shadow .15s, transform .15s}
-  .qcard:hover{box-shadow:0 12px 30px rgba(11,42,74,.12);transform:translateY(-2px)}
-  .qcard .body{padding:16px 18px 18px}
-  .qcard .t{font-weight:700;font-size:17px;line-height:1.3}
-  .qcard .o{font-size:14px;color:var(--muted);margin-top:4px}
+  /* section intro */
+  .intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start;margin-top:44px}
+  .intro h2{font-size:32px;font-weight:800;color:var(--navy);letter-spacing:-0.01em;line-height:1.15}
+  .intro .sub{margin-top:10px;font-size:17px;color:#34405A}
+  .picks{background:var(--yellow-soft);border-radius:20px;padding:18px}
+  .picks h3{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .picks a{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:12px;padding:10px 14px;margin-top:8px;text-decoration:none;color:var(--ink);font-size:15px;font-weight:600;min-height:44px}
+  .picks a span{font-size:13px;font-weight:600;color:var(--muted);flex:none}
+  .picks a:hover{box-shadow:0 4px 12px rgba(20,40,75,.10)}
 
-  /* Media */
-  .media{position:relative;aspect-ratio:16/9;background:var(--navy-2);overflow:hidden}
-  .media img{width:100%;height:100%;object-fit:cover}
-  .media .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(224,122,47,.95);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-  .media .dur{position:absolute;right:10px;bottom:10px;background:rgba(10,20,30,.82);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px}
-  .media.panel{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;aspect-ratio:16/7}
-  .media.panel .org{font-size:13px;font-weight:600;opacity:.85;padding:0 16px;text-align:center}
-  .media.panel .big{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center}
-  .lib .media{aspect-ratio:16/7}
-
-  /* Expert recs */
-  .recs{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
-  .recs summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;font-weight:700;font-size:18px}
+  /* recs */
+  .recs{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:16px}
+  .recs summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px;font-weight:700;font-size:16px;color:var(--navy)}
   .recs summary::-webkit-details-marker{display:none}
-  .recs summary .sub{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
-  .recs summary .pm{flex:none;width:36px;height:36px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--navy);transition:transform .2s}
-  .recs[open] summary .pm{transform:rotate(45deg)}
-  .recs ol{margin:0;padding:4px 24px 24px 24px;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 32px;counter-reset:r}
-  .recs li{counter-increment:r;display:flex;gap:12px;font-size:15px;color:#2C3744}
-  .recs li::before{content:counter(r);flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .recs summary .pm{flex:none;width:32px;height:32px;border-radius:50%;background:var(--mint);color:var(--teal-d);display:flex;align-items:center;justify-content:center;font-size:20px;transition:transform .2s}
+  .recs[open] .pm{transform:rotate(45deg)}
+  .recs ul{margin:0;padding:0 20px 20px 40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 36px;font-size:15px;color:#34405A}
 
-  /* Toolbar */
-  .toolbar{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:16px}
-  .row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-  .search{position:relative;flex:1 1 360px}
-  .search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%)}
-  .search input{width:100%;height:52px;border:1.5px solid #C6CFD8;border-radius:999px;padding:0 18px 0 48px;font-size:16px;font-family:inherit;background:#FAFBFC}
-  .search input:focus{border-color:var(--navy);background:#fff;outline:none}
-  .seg{display:inline-flex;background:var(--bg);border-radius:999px;padding:4px;gap:2px}
-  .seg button{border:0;background:transparent;font-family:inherit;font-size:15px;font-weight:600;color:var(--muted);padding:0 18px;min-height:44px;border-radius:999px;cursor:pointer}
-  .seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
-  .lbl{font-size:14px;font-weight:600;color:var(--muted);margin-right:4px}
-  .chips{display:flex;gap:8px;flex-wrap:wrap}
-  .chip{border:1.5px solid #C6CFD8;background:#fff;font-family:inherit;font-size:14px;font-weight:500;color:var(--ink);min-height:40px;padding:0 14px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-  .chip:hover{border-color:var(--navy)}
-  .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-  .count{font-size:15px;color:var(--muted)}
-  .count strong{color:var(--ink)}
-  .clear{background:none;border:0;color:var(--blue-ink);font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
+  /* filters */
+  .filters{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+  .fl{font-size:14px;font-weight:700;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .chip{border:1.5px solid var(--line);background:#fff;font:600 14px "Work Sans",sans-serif;color:var(--ink);min-height:40px;padding:0 14px;border-radius:999px;cursor:pointer}
+  .chip:hover{border-color:var(--teal)}
+  .chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .count{margin-left:auto;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:10px}
+  .clear{border:0;background:none;color:var(--teal-d);font:700 14px "Work Sans",sans-serif;text-decoration:underline;cursor:pointer;min-height:40px}
 
-  /* Library */
-  .group{margin-top:40px}
-  .ghead{display:flex;align-items:center;gap:14px;margin-bottom:16px}
-  .ghead .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
-  .ghead h3{margin:0;font-size:22px;line-height:1.2}
-  .ghead h3 span{font-family:Inter,sans-serif;font-size:15px;font-weight:500;color:var(--muted)}
-  .ghead p{margin:2px 0 0;font-size:15px;color:var(--muted)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s, transform .15s}
-  .card:hover{box-shadow:0 12px 30px rgba(11,42,74,.12);transform:translateY(-2px)}
-  .card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-  .tags{display:flex;gap:6px;flex-wrap:wrap}
-  .tag{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
-  .tag.p{background:var(--blue-soft);color:var(--blue-ink)}
-  .tag.c{background:var(--orange-soft);color:var(--orange-ink)}
-  .tag.b{background:var(--teal-soft);color:var(--teal-ink)}
-  .card h4{margin:2px 0 0;font-size:17px;line-height:1.3}
-  .card .org{font-size:13px;color:var(--muted);margin:0}
-  .card .desc{font-size:15px;color:#2C3744;margin:0;flex:1}
-  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-  .go{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:0 16px;min-height:42px;border-radius:999px}
-  .go:hover{background:var(--navy-2)}
-  .copy{background:#fff;border:1.5px solid #C6CFD8;color:var(--ink);font:500 14px Inter,sans-serif;padding:0 14px;min-height:42px;border-radius:999px;cursor:pointer}
-  .copy:hover{border-color:var(--navy)}
-  .empty{background:#fff;border:1.5px dashed #C6CFD8;border-radius:18px;padding:40px;text-align:center;color:var(--muted);margin-top:24px;display:none}
+  /* groups */
+  .group{margin-top:36px}
+  .group h3{font-size:20px;font-weight:800;color:var(--navy);display:flex;align-items:baseline;gap:10px}
+  .group h3 small{font-size:14px;font-weight:600;color:var(--muted)}
+  .group .gd{font-size:15px;color:var(--muted);margin-top:2px}
+  .secname{margin-top:40px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-d)}
+  .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-top:14px}
+  .vcard{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+  .thumb{position:relative;aspect-ratio:16/9;background:var(--navy);display:block}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .play{position:absolute;left:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:var(--coral);display:flex;align-items:center;justify-content:center}
+  .thumb .dur{position:absolute;right:12px;bottom:14px;background:#fff;color:var(--navy);font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px}
+  .vcard .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .list{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 18px;border-top:1px solid var(--line)}
+  .row:first-child{border-top:0}
+  .tile{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+  .rt{font-size:17px;font-weight:700;color:var(--navy);line-height:1.3}
+  .ro{font-size:13px;color:var(--muted);margin-top:1px}
+  .rd{font-size:15px;color:#34405A;margin-top:4px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#F0EEE8;color:#444C5C}
+  .tag.p{background:var(--blue-soft);color:var(--blue-d)}
+  .tag.c{background:var(--coral-soft);color:var(--coral-d)}
+  .tag.b{background:var(--mint);color:var(--teal-d)}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .go{display:inline-flex;align-items:center;gap:6px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:0 16px;min-height:42px;border-radius:12px;white-space:nowrap}
+  .go:hover{background:var(--teal-d)}
+  .go.alt{background:#fff;color:var(--teal-d);border:1.5px solid var(--teal)}
+  .copy{border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 14px "Work Sans",sans-serif;padding:0 12px;min-height:42px;border-radius:12px;cursor:pointer;white-space:nowrap}
+  .copy:hover{border-color:var(--teal)}
+  .empty{margin-top:28px;background:#fff;border:1.5px dashed #C9C6BC;border-radius:18px;padding:36px;text-align:center;color:var(--muted)}
 
-  /* Footer */
-  footer{background:var(--navy);color:#CFDCEA;margin-top:80px}
-  footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;padding-top:48px;padding-bottom:48px}
-  footer h2{color:#fff;font-size:22px;margin:0 0 10px}
-  footer p{margin:0 0 10px;font-size:15px}
-  footer .btns{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-  .mock-banner{background:#FFF7D6;color:#5C4A00;text-align:center;font-size:14px;padding:8px 16px;border-bottom:1px solid #EEDC8F}
+  /* footer */
+  footer{margin-top:72px;background:var(--navy);color:#D5DCEA}
+  footer .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;padding-top:44px;padding-bottom:44px}
+  footer h2{font-size:20px;font-weight:800;color:#fff;margin-bottom:10px}
+  footer p{font-size:15px;margin-bottom:8px}
+  footer .fb{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+  footer .fb a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none}
+  footer .fb a.y{background:var(--yellow);color:var(--navy)}
+  footer .fb a.o{border:1.5px solid rgba(255,255,255,.5);color:#fff}
 
-  @media (max-width: 980px){
-    .hero .wrap{grid-template-columns:1fr;padding-bottom:110px}
-    .tiles-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .quick{grid-template-columns:1fr}
-    .recs ol{grid-template-columns:1fr}
-    footer .wrap{grid-template-columns:1fr}
+  @media (max-width:900px){
+    .hero .wrap,.intro,footer .wrap{grid-template-columns:1fr}
+    .hero h1{font-size:36px}
+    .badge{right:10px}
+    .recs ul{grid-template-columns:1fr}
+    .row{grid-template-columns:44px minmax(0,1fr)}
+    .tile{width:44px;height:44px}
+    .acts{grid-column:1 / -1;justify-content:flex-start}
+    .count{margin-left:0;width:100%}
   }
-  @media (max-width: 560px){
-    .wrap{padding:0 18px}
-    .hero h1{font-size:38px}
-    .tiles-grid{grid-template-columns:1fr}
-    .logos .divider{display:none}
-    .logos{gap:14px}
-    .stat .n{font-size:36px}
+  @media (max-width:520px){.wrap{padding:0 16px}.top nav{gap:14px;font-size:14px}.logos{gap:12px}.logos img{height:44px}.logos img.oarsi{height:34px}}
+
+  .top .wrap{flex-wrap:wrap}
+  .hsearch{flex:1 1 240px;max-width:360px;position:relative}
+  .hsearch input{width:100%;height:44px;border:1.5px solid var(--line);border-radius:999px;padding:0 16px 0 42px;font:500 15px "Work Sans",sans-serif;background:var(--bg);color:var(--ink)}
+  .hsearch input:focus{outline:none;border-color:var(--teal);background:#fff}
+  .hsearch svg{position:absolute;left:15px;top:13px}
+  .top nav a[aria-current="page"]{color:var(--teal);box-shadow:inset 0 -3px 0 var(--yellow)}
+  .needs{display:flex;flex-direction:column;gap:10px}
+  .need{display:grid;grid-template-columns:46px minmax(0,1fr) 20px;gap:14px;align-items:center;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:12px 14px;font-family:inherit;color:var(--navy);cursor:pointer;min-height:64px;text-decoration:none}
+  .need:hover{border-color:var(--teal);box-shadow:0 6px 16px rgba(18,37,74,.10)}
+  .need .ni{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+  .need b{display:block;font-size:16px;font-weight:700;line-height:1.3}
+  .need small{display:block;font-size:13px;color:var(--muted);font-weight:500}
+  .viz .vt{font-size:20px;font-weight:800;color:var(--navy);margin-bottom:14px}
+  .band{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+  .panel h2{font-size:22px;font-weight:800;color:var(--navy);line-height:1.2}
+  .panel p{margin-top:8px;font-size:15px;color:#34405A}
+  .panel.pt{background:var(--yellow-soft);border-color:transparent}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .back{display:inline-flex;align-items:center;gap:6px;margin-top:28px;font-size:15px;font-weight:700;color:var(--teal-d);text-decoration:none;min-height:44px}
+  .ph{margin-top:8px}
+  .ph h1{font-size:34px;font-weight:800;color:var(--navy);letter-spacing:-0.01em;line-height:1.15}
+  .ph p{margin-top:8px;font-size:17px;color:#34405A;max-width:700px}
+  .label{margin-top:32px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-d)}
+  .pick{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:12px}
+  .pn{width:48px;height:48px;border-radius:50%;background:var(--navy);color:var(--yellow);font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .pick .rt{font-size:19px}
+  .why{margin-top:8px;font-size:14px;font-weight:600;color:var(--teal-d);display:flex;gap:6px;align-items:flex-start}
+  .more{margin-top:28px;background:var(--mint);border-radius:20px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+  .more b{font-size:17px;color:var(--navy)}
+  .recs + .recs{margin-top:10px}
+  details.fold{margin-top:36px}
+  details.fold > summary{cursor:pointer;font-size:18px;font-weight:800;color:var(--navy);min-height:44px;display:flex;align-items:center;gap:8px}
+  .patient .rd{font-size:16px}
+  @media (max-width:900px){
+    .band{grid-template-columns:1fr}
+    .pick{grid-template-columns:40px minmax(0,1fr)}
+    .pn{width:40px;height:40px;font-size:18px}
+    .ph h1{font-size:28px}
+    .hsearch{order:3;max-width:none;flex-basis:100%}
   }
+
+  .open{background:var(--mint);position:relative;overflow:hidden}
+  .openg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:52px;padding-bottom:52px;position:relative}
+  .open h1{font-size:44px;line-height:1.1;font-weight:800;color:var(--navy);letter-spacing:-0.02em;margin:16px 0 14px}
+  .open h1 em{font-style:normal;color:var(--teal);box-shadow:inset 0 -0.3em 0 var(--yellow)}
+  .open .lead{font-size:18px;color:#34405A;max-width:640px}
+  .open .lead + .lead{margin-top:10px}
+  .glance{background:var(--navy);color:#fff;border-radius:24px;padding:24px}
+  .glance h2{font-size:15px;font-weight:700;color:#C9D4EA;margin-bottom:6px}
+  .gl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-top:1px solid rgba(255,255,255,.14)}
+  .gl:first-of-type{border-top:0}
+  .gl b{font-size:34px;font-weight:800;color:var(--yellow);line-height:1}
+  .gl span{font-size:15px;color:#E4EAF6}
+  .sech{margin-top:48px}
+  .sech .label{margin-top:0}
+  .sech h2{font-size:30px;font-weight:800;color:var(--navy);letter-spacing:-0.01em;line-height:1.15;margin-top:6px}
+  .sech p{margin-top:8px;font-size:16px;color:#34405A;max-width:720px}
+  .recgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px;align-items:start}
+  .rec{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+  .rec .bar2{height:8px}
+  .rec .in{padding:18px}
+  .rec .num{font-size:40px;font-weight:800;line-height:1;color:var(--navy)}
+  .rec .num small{font-size:13px;font-weight:700;color:var(--muted);margin-left:6px}
+  .rec h3{font-size:18px;font-weight:800;color:var(--navy);margin-top:10px;line-height:1.25}
+  .rec .sum{font-size:14px;color:#34405A;margin-top:6px}
+  .rec details{margin-top:12px}
+  .rec summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--mint);color:var(--teal-d);font-size:14px;font-weight:700}
+  .rec summary::-webkit-details-marker{display:none}
+  .rec details[open] summary svg{transform:rotate(90deg)}
+  .rec ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:k;display:flex;flex-direction:column;gap:10px}
+  .rec li{counter-increment:k;display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;font-size:14px;line-height:1.45;color:#2A3550}
+  .rec li::before{content:counter(k);width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .rec .see{display:inline-flex;align-items:center;gap:4px;margin-top:12px;font-size:14px;font-weight:700;min-height:44px;text-decoration:none}
+  .recgrid.wide{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .find{margin-top:56px;background:var(--mint);padding:48px 0 52px}
+  .find h2{font-size:34px;font-weight:800;color:var(--navy);text-align:center;letter-spacing:-0.01em}
+  .bigsearch{margin:20px auto 0;display:flex;background:#fff;border-radius:20px;padding:8px;box-shadow:0 10px 30px rgba(18,37,74,.12);max-width:760px;border:2px solid transparent}
+  .bigsearch:focus-within{border-color:var(--teal)}
+  .bigsearch input{flex:1;min-width:0;border:0;background:transparent;font:500 18px "Work Sans",sans-serif;padding:0 16px;height:56px;color:var(--ink)}
+  .bigsearch input:focus{outline:none}
+  .bigsearch button{border:0;background:var(--teal);color:#fff;font:700 16px "Work Sans",sans-serif;padding:0 26px;border-radius:14px;cursor:pointer;min-height:56px}
+  .bigsearch button:hover{background:var(--teal-d)}
+  .hint{text-align:center;margin-top:12px;font-size:14px;color:var(--muted)}
+  .ql{max-width:980px;margin:36px auto 0}
+  .ql h3{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-d);margin-bottom:12px}
+  .qlgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .ownlink{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;font-size:16px;font-weight:700;min-height:44px;text-decoration:none}
+  .libsearch{margin:28px 0 0;max-width:none}
+  .hero2{padding-top:24px}
+  .hcard{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:440px;border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#EEF3FA,#E2EAF6)}
+  .htext{padding:56px 0 56px 56px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+  .hchip{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 14px 6px 8px;font-size:13px;font-weight:700;color:var(--navy);box-shadow:0 2px 8px rgba(18,37,74,.08)}
+  .hchip i{width:22px;height:22px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center}
+  .htext h1{font-size:52px;line-height:1.05;font-weight:800;color:var(--navy);letter-spacing:-0.025em;margin:20px 0 16px}
+  .htext p{font-size:18px;color:#34405A;max-width:480px}
+  .hbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .hbtn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none}
+  .hbtn.p{background:var(--teal);color:#fff}.hbtn.p:hover{background:var(--teal-d)}
+  .hbtn.s{background:#fff;color:var(--navy)}.hbtn.s:hover{box-shadow:0 4px 12px rgba(18,37,74,.12)}
+  .hart{position:relative;min-height:320px}
+  .hart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+  .ph-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  .ph-art span{position:relative;z-index:1;background:rgba(255,255,255,.85);border:1.5px dashed #9EB3D6;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:600;color:var(--muted);max-width:240px;text-align:center}
+  .floatb{position:absolute;left:24px;bottom:24px;z-index:2;background:#fff;border-radius:16px;padding:12px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 24px rgba(18,37,74,.16)}
+  .floatb b{font-size:26px;font-weight:800;color:var(--navy);line-height:1}
+  .floatb span{font-size:13px;font-weight:600;color:var(--muted);line-height:1.3}
+  .browseall{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:22px;font-size:16px;font-weight:700;min-height:44px;text-decoration:none}
+  @media (max-width:900px){.hcard{grid-template-columns:1fr}.htext{padding:36px 28px 8px}.htext h1{font-size:38px}.hart{min-height:260px}}
+  @media (max-width:1000px){.recgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:900px){.openg{grid-template-columns:1fr}.open h1{font-size:34px}.find h2{font-size:28px}}
+  @media (max-width:620px){.recgrid,.recgrid.wide,.qlgrid{grid-template-columns:1fr}.bigsearch button{padding:0 16px}}
+
+  body{color:#283A43}
+  h1,h2,h3,h4,.rt,.need b,.tab,.chip,.go,.copy,.hbtn,.label,.num,.pn,.floatb b,.n,.fill,.bigsearch button,.hchip{font-family:Epilogue,"Work Sans",sans-serif}
+  .label{color:#285E77;letter-spacing:.08em}
+  .leadl{font-size:20px !important;font-weight:300;line-height:1.45;color:#285E77 !important;max-width:760px}
+  .ph p,.htext p{font-weight:400}
+
+  /* hero: pale blue-grey banner with the illustration */
+  .hcard{background:#E7EFF3;border:1px solid #D4E3E9;min-height:420px}
+  .htext h1{color:#22364A;font-size:54px;letter-spacing:-0.03em}
+  .htext h1 em{font-style:normal;color:#285E77}
+  .htext p{color:#384D57;font-size:18px}
+  .hchip{background:#FAF8F3;border:1px solid #C4D7DF;box-shadow:none;color:#22364A}
+  .hchip i{background:#285E77}
+  .hbtn.p{background:#285E77}.hbtn.p:hover{background:#204C62}
+  .hbtn.s{background:#fff;color:#22364A;border:1px solid #C4D7DF}
+  .hart{display:flex;align-items:center;justify-content:center;padding:24px 28px 24px 0}
+  .ph-art{position:static;display:block;width:100%}
+  .ph-art svg{display:block;width:100%;height:auto;max-height:360px}
+  .floatb{left:auto;right:28px;bottom:22px}
+
+  /* cards: soft outline with a solid offset shadow */
+  .rec,.pick,.list,.vcard,.need,.empty,.recs{border:1.5px solid #D4E3E9;box-shadow:5px 5px 0 #E7EFF3;border-radius:16px}
+  .need:hover,.pick:hover,.rec:hover{box-shadow:5px 5px 0 #D4E3E9;border-color:#B9CED7}
+  .rec{display:flex;flex-direction:column}
+  .spot{height:132px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .spot svg{height:126px;width:auto;max-width:95%}
+  .rec .in{display:flex;flex-direction:column;flex:1}
+  .rec .sum{flex:1}
+  .numrow{display:flex;align-items:baseline;gap:10px}
+  .rec .num{font-size:52px;font-weight:800;line-height:.9;letter-spacing:-0.04em;opacity:.9}
+  .rec .cnt{font-size:13px;font-weight:600;color:#52636B}
+  .rec summary{background:#F2F5F4;color:#22364A}
+  .rec li::before{background:#285E77}
+  .recgrid{align-items:stretch}
+
+  /* icons: outline icon with a tinted circle offset to the top-right */
+  .ni,.tile{position:relative;overflow:visible}
+  .ni::before,.tile::before{content:"";position:absolute;width:62%;height:62%;border-radius:50%;background:currentColor;opacity:.0}
+
+  .pn{background:#E9B85E;color:#22364A}
+  .find{background:#E7EFF3;border-top:1px solid #D4E3E9;border-bottom:1px solid #D4E3E9}
+  .tag.p{background:#E2F0E9;color:#30675C}
+  .tag.c{background:#EEE7F1;color:#694B78}
+  .tag.b{background:#E7EFF3;color:#204C62}
+  footer{background:#22364A}
+  footer .fb a.y{background:#E9B85E;color:#22364A}
+  .top nav a[aria-current="page"]{color:#285E77;box-shadow:inset 0 -3px 0 #E9B85E}
+  .thumb .play{background:#B85C4D}
+
+  /* tinted page headers with illustration */
+  .ph.tinted{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 28px;border-radius:18px;border:1px solid rgba(34,54,74,.08)}
+  .ph.tinted > div{min-width:0}
+  .phart{flex:0 0 170px;height:124px;display:flex;align-items:center;justify-content:center}
+  .phart svg{width:100%;height:100%}
+  @media (max-width:900px){.hcard{grid-template-columns:1fr}.hart{padding:0 20px 24px}.htext h1{font-size:40px}.floatb{right:20px}}
+  @media (max-width:620px){.phart{flex-basis:96px;height:84px}.ph.tinted{padding:18px 16px}}
+  .hcard{position:relative}
+  .unilogo{position:absolute;top:0;right:32px;width:96px;height:96px;border-radius:0 0 10px 10px;z-index:3;display:block}
+  .hart{padding-top:84px}
+  @media (max-width:900px){.unilogo{width:72px;height:72px;right:20px}.htext{padding-right:100px}}
+  @media (max-width:520px){.unilogo{width:60px;height:60px;right:16px}.htext{padding-right:28px;padding-top:84px}}
 </style>
 </head>
 <body>
 
-<div class="mock-banner">Mockup of a redesigned toolkit site. Only the Education and information section is filled in.</div>
-
-<header class="brandbar">
+<header class="top">
   <div class="wrap">
-    <div class="logos">
-      <img src="unimelb-logo.png" alt="University of Melbourne logo" data-fallback="University of Melbourne logo">
-      <span class="divider" aria-hidden="true"></span>
-      <img class="oarsi" src="oarsi-logo.png" alt="OARSI logo" data-fallback="OARSI logo">
-    </div>
-    <nav aria-label="Site">
-      <a href="#library">Find a resource</a>
-      <a href="#about">About</a>
-      <a href="#suggest">Suggest a resource</a>
-    </nav>
+    <a class="logos" href="#home" aria-label="Toolkit home" style="text-decoration:none">
+            <img class="oarsi" src="oarsi-logo.png" alt="Osteoarthritis Research Society International" data-fallback="OARSI logo">
+    </a>
+    <nav aria-label="Site" id="nav"></nav>
   </div>
 </header>
-
-<section class="hero">
-  <svg class="deco" viewBox="0 0 620 620" aria-hidden="true">
-    <circle cx="310" cy="310" r="300" fill="none" stroke="#1E4A78" stroke-width="2"/>
-    <circle cx="310" cy="310" r="230" fill="none" stroke="#1E4A78" stroke-width="2"/>
-    <circle cx="310" cy="310" r="160" fill="none" stroke="#E07A2F" stroke-width="2" stroke-dasharray="6 10"/>
-    <circle cx="310" cy="310" r="90" fill="none" stroke="#1E4A78" stroke-width="2"/>
-  </svg>
-  <div class="wrap">
-    <div>
-      <span class="eyebrow">OARSI Rehabilitation Discussion Group</span>
-      <h1 class="serif">Hip and knee osteoarthritis exercise toolkit</h1>
-      <p class="lead">Free, quality-checked resources to help you deliver exercise care, and to share with your patients. Find the right one in seconds.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-orange" href="#library">Find a resource
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a class="btn btn-ghost" href="#quick">Short videos for patients</a>
-      </div>
-    </div>
-    <div class="stats" aria-label="Toolkit at a glance">
-      <div class="stat"><div class="n">64</div><div class="l">resources in the toolkit</div></div>
-      <div class="stat"><div class="n">147</div><div class="l">resources screened to find them</div></div>
-      <div class="stat"><div class="n">11</div><div class="l">expert reviewers</div></div>
-      <div class="stat"><div class="n">≥4<span>/5</span></div><div class="l">quality score needed to get in</div></div>
-    </div>
-  </div>
-</section>
-
-<div class="wrap tiles">
-  <nav class="tiles-grid" aria-label="Toolkit sections" id="tiles"></nav>
-  <div class="notice" id="notice" role="status">This mockup only fills in Education and information. The other three sections would use the same layout.</div>
-</div>
-
-<main class="wrap">
-
-  <section class="block" id="quick" aria-labelledby="quick-h">
-    <div class="head">
-      <div>
-        <h2 id="quick-h" class="serif">In a consult? Start here</h2>
-        <p>Three short videos you can send to a patient. All under 10 minutes.</p>
-      </div>
-    </div>
-    <div class="quick" id="quickGrid"></div>
-  </section>
-
-  <section class="block" aria-label="Expert recommendations">
-    <details class="recs">
-      <summary>
-        <span>What the experts recommend for education
-          <span class="sub">11 recommendations from the OARSI Rehabilitation Discussion Group</span>
-        </span>
-        <span class="pm" aria-hidden="true">+</span>
-      </summary>
-      <ol>
-        <li>Offer education and advice to everyone with OA.</li>
-        <li>Help people make sense of their OA from their own perspective.</li>
-        <li>Use positive language that doesn't make exercise sound risky.</li>
-        <li>Explain why daily physical activity matters for long-term health.</li>
-        <li>Explain the role of exercise in OA treatment.</li>
-        <li>Explain that exercise improves pain and function.</li>
-        <li>Stress that benefits depend on keeping it up, like an ongoing medicine.</li>
-        <li>Explain that exercise doesn't damage joints, and short-term pain isn't harm.</li>
-        <li>Help people tell a flare-up apart from normal post-exercise soreness.</li>
-        <li>Address fears about exercise.</li>
-        <li>Correct misconceptions about safety, pain and effectiveness.</li>
-      </ol>
-    </details>
-  </section>
-
-  <section class="block" id="library" aria-labelledby="lib-h">
-    <div class="head">
-      <div>
-        <h2 id="lib-h" class="serif">Education and information resources</h2>
-        <p>Search, or filter by who it's for and what format you need.</p>
-      </div>
-    </div>
-
-    <div class="toolbar">
-      <div class="row">
-        <label class="search">
-          <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search resources</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#56616E" stroke-width="2"/><path d="M20 20l-4-4" stroke="#56616E" stroke-width="2" stroke-linecap="round"/></svg>
-          <input id="q" type="search" placeholder="Try 'running', 'booklet' or 'video'">
-        </label>
-        <div class="row" style="gap:10px">
-          <span class="lbl" id="aud-l">For</span>
-          <div class="seg" role="group" aria-labelledby="aud-l" id="aud"></div>
-        </div>
-      </div>
-      <div class="row" style="justify-content:space-between">
-        <div class="row" style="gap:10px">
-          <span class="lbl" id="fmt-l">Format</span>
-          <div class="chips" role="group" aria-labelledby="fmt-l" id="fmt"></div>
-        </div>
-        <div class="row" style="gap:12px">
-          <span class="count" id="count" role="status"></span>
-          <button class="clear" id="clear" hidden>Clear filters</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="lib" id="lib"></div>
-    <div class="empty" id="empty">No resources match. Try another word or clear the filters.</div>
-  </section>
-</main>
-
+<div id="view"></div>
 <footer id="about">
   <div class="wrap">
     <div>
-      <h2 class="serif">About this toolkit</h2>
-      <p>Built by the OARSI Rehabilitation Discussion Group, hosted by the Centre for Health, Exercise and Sports Medicine at the University of Melbourne.</p>
-      <p>Resources were found through a structured search of Google, Bing, YouTube, app stores and AI tools, then appraised by at least two reviewers against seven quality criteria.</p>
+      <h2>About this toolkit</h2>
+      <p>Developed by the Osteoarthritis Research Society International (OARSI) Rehabilitation Discussion Group and hosted by the Centre for Health, Exercise and Sports Medicine, the University of Melbourne.</p>
+      <p>We searched Google, Bing, YouTube, app stores and AI tools for free resources. At least two reviewers scored each one against seven quality criteria, and only those scoring 4 out of 5 or higher were included. The expert recommendations come from our international consensus study.</p>
       <p>Links last checked: [DATE]</p>
     </div>
-    <div class="btns" id="suggest">
-      <a class="btn btn-orange" href="#suggest">Suggest a resource</a>
-      <a class="btn btn-ghost" href="https://q.surveys.unimelb.edu.au/jfe/form/SV_1ZwrqKlDuUD9OPs" target="_blank" rel="noopener">Give feedback (1-minute survey)</a>
+    <div class="fb">
+      <a class="y" href="https://q.surveys.unimelb.edu.au/jfe/form/SV_1ZwrqKlDuUD9OPs" target="_blank" rel="noopener">Give feedback (1-minute survey)</a>
+      <a class="o" href="#about">Suggest a resource</a>
     </div>
   </div>
 </footer>
 
 <script>
-(function(){
-  // Logos: show a labelled placeholder if the image file isn't there
-  document.querySelectorAll('img[data-fallback]').forEach(function(img){
-    function swap(){
-      var s = document.createElement('span');
-      s.className = 'logo-fallback';
-      s.textContent = img.getAttribute('data-fallback');
-      img.replaceWith(s);
-    }
-    if (img.complete && img.naturalWidth === 0) swap(); else img.addEventListener('error', swap);
-  });
+var RES = [
+    { sec:'edu', id:1, g:'programs', t:'Taking control of your hip and knee osteoarthritis', org:'University of Melbourne (FutureLearn)', d:'Free 4-week online course for people with OA on understanding and managing their condition.', fmt:'Course / program', aud:'p', len:'4 weeks', url:'https://www.futurelearn.com/courses/taking-control-hip-and-knee-osteoarthritis', cta:'Start the course' },
+    { sec:'edu', id:2, g:'understand', t:'Osteoarthritis information video', org:'University of Melbourne', d:'Explains what OA is and how lifestyle changes help manage it.', fmt:'Video', aud:'p', len:'12 min', yt:'o8ZJN56aSic', url:'https://www.youtube.com/watch?v=o8ZJN56aSic', cta:'Watch video' },
+    { sec:'edu', id:3, g:'understand', t:'Osteoarthritis educational videos', org:'CHESM, University of Melbourne', d:'Short clips with experts and people living with OA on the condition and lifestyle management.', fmt:'Video', aud:'p', url:'https://healthsciences.unimelb.edu.au/departments/physiotherapy/chesm/video-library/education/osteoarthritis-educational-videos', cta:'Watch videos' },
+    { sec:'edu', id:4, g:'understand', t:'Keele osteoarthritis resources', org:'Keele University', d:'Guidebook, leaflets and an animated video on managing OA.', fmt:'PDF / booklet', aud:'p', url:'https://www.keele.health/osteoarthritis-resources/', cta:'View resources' },
+    { sec:'edu', id:5, g:'clinician', t:'Quality care standards for hip and knee OA', org:'Alberta Bone and Joint Institute', d:'Care standards toolkit, including the core treatment standard for exercise and physical activity.', fmt:'Website', aud:'c', url:'https://toolkit.albertaboneandjoint.com/osteoarthritis/individual-standards-toolkit-introduction/standard-5-core-treatment-2-exercise-and-physical-activity/', cta:'Open website' },
+    { sec:'edu', id:6, g:'exercise', t:'Exercising with osteoarthritis (infographic)', org:'World Physiotherapy', d:'One-page infographic on exercise for OA. Easy to print or send.', fmt:'PDF / booklet', aud:'p', len:'1 page', url:'https://world.physio/sites/default/files/2022-06/WPTD2022-InfoSheet2-A4-Final-v1.pdf', cta:'Download PDF' },
+    { sec:'edu', id:7, g:'programs', t:'painTRAINER', org:'painTRAINER', d:'Interactive 8-week online program for learning to manage chronic pain.', fmt:'Course / program', aud:'p', len:'8 weeks', url:'https://www.paintrainer.org', cta:'Open program' },
+    { sec:'edu', id:8, g:'culture', t:'Staying moving, staying strong', org:'Arthritis Australia', d:'OA resources made for Aboriginal and Torres Strait Islander peoples.', fmt:'Website', aud:'p', url:'https://arthritisaustralia.com.au/managing-arthritis/staying-moving-staying-strong/', cta:'Open website' },
+    { sec:'edu', id:9, g:'clinician', t:'Osteoarthritis Knowledge Scale (OAKS)', org:'University of Otago, Wellington', d:'Questionnaire measuring knowledge about hip or knee OA, based on international consensus.', fmt:'Questionnaire', aud:'c', url:'https://www.otago.ac.nz/wellington/departments/primaryhealthcaregeneralpractice/research/osteoarthritis-knowledge-scale-oaks', cta:'Get the questionnaire' },
+    { sec:'edu', id:10, g:'understand', t:'Osteoarthritis self-management', org:'Arthritis Society Canada', d:'Covers the main parts of self-managing OA in one place.', fmt:'Website', aud:'p', url:'https://arthritis.ca/about-arthritis/arthritis-types-(a-z)/types/osteoarthritis/osteoarthritis-self-management', cta:'Open website' },
+    { sec:'edu', id:11, g:'exercise', t:'Introduction to exercise for osteoarthritis', org:'Arthritis Society Canada', d:'Videos on OA and exercise, with follow-along programs for the hip, knee and shoulder.', fmt:'Video', aud:'p', url:'https://arthritis.ca/living-well/2020/introduction-to-exercise-for-osteoarthritis', cta:'Watch videos' },
+    { sec:'edu', id:12, g:'exercise', t:'Physical activity and exercise', org:'Arthritis Australia', d:'Practical information on staying active with OA.', fmt:'Website', aud:'p', url:'https://arthritisaustralia.com.au/managing-arthritis/living-with-arthritis/physical-activity-and-exercise/', cta:'Open website' },
+    { sec:'edu', id:13, g:'exercise', t:'Exercise Right: arthritis', org:'Exercise and Sports Science Australia', d:'How exercise helps with OA and what kinds to do.', fmt:'Website', aud:'p', url:'https://exerciseright.com.au/arthritis/', cta:'Open website' },
+    { sec:'edu', id:14, g:'exercise', t:'My Knee self-management toolkit', org:'TREK, La Trobe University', d:'Knee OA toolkit on exercise and other treatments, useful for both patients and clinicians.', fmt:'Website', aud:'b', url:'https://myknee.trekeducation.org/exercise-and-physical-activity/', cta:'Open website' },
+    { sec:'edu', id:15, g:'exercise', t:'Stay active', org:'Osteoarthritis Action Alliance', d:'Overview of the different types of exercise for OA.', fmt:'Website', aud:'p', url:'https://oaaction.unc.edu/active-living/', cta:'Open website' },
+    { sec:'edu', id:16, g:'exercise', t:'Running and osteoarthritis (infographic)', org:'World Physiotherapy', d:'One-page infographic answering common questions about running with OA.', fmt:'PDF / booklet', aud:'p', len:'1 page', url:'https://world.physio/sites/default/files/2022-06/WPTD2022-InfoSheet4-A4-Final-v1.pdf', cta:'Download PDF' },
+    { sec:'edu', id:18, g:'exercise', t:'Arthritis at home: exercise guide', org:'Arthritis Research Canada', d:'Guide to exercising at home with arthritis.', fmt:'Website', aud:'p', url:'https://www.arthritisresearch.ca/arthritis-at-home-exercise-guide/', cta:'Open website' },
+    { sec:'edu', id:19, g:'understand', t:'Arthritis', org:'Centers for Disease Control and Prevention', d:'General information on arthritis and how it is treated.', fmt:'Website', aud:'p', url:'https://www.cdc.gov/arthritis/prevention/index.html', cta:'Open website' },
+    { sec:'edu', id:20, g:'exercise', t:'Role of exercise in arthritis management', org:'Johns Hopkins Arthritis Center', d:'Why exercise matters in arthritis and how to prescribe it.', fmt:'Website', aud:'b', url:'https://www.hopkinsarthritis.org/patient-corner/disease-management/role-of-exercise-in-arthritis-management/', cta:'Open website' },
+    { sec:'edu', id:21, g:'understand', t:'Arthritis and exercise (beyond the basics)', org:'UpToDate patient education', d:'Patient-level explanation of exercise for arthritis.', fmt:'Website', aud:'p', url:'https://www.uptodate.com/contents/arthritis-and-exercise-beyond-the-basics', cta:'Open website' },
+    { sec:'edu', id:22, g:'exercise', t:'Keep moving booklet', org:'Versus Arthritis', d:'Exercise booklet with a diary and goal-setting pages patients can fill in.', fmt:'PDF / booklet', aud:'p', url:'https://www.versusarthritis.org/media/23930/keep-moving-information-booklet.pdf', cta:'Download PDF' },
+    { sec:'edu', id:23, g:'exercise', t:'Benefits and types of exercise', org:'Arthritis Research Canada', d:'Why exercise helps, which types to try, and common barriers.', fmt:'Video', aud:'p', len:'7 min', yt:'3YS-IjNtfWk', url:'https://www.youtube.com/watch?v=3YS-IjNtfWk', cta:'Watch video' },
+    { sec:'edu', id:24, g:'exercise', t:'GLA:D exercise program for OA', org:'GLA:D Australia', d:'What the GLA:D education and exercise program involves.', fmt:'Video', aud:'b', len:'4 min', yt:'B2XMszQP_pY', url:'https://www.youtube.com/watch?v=B2XMszQP_pY', cta:'Watch video' },
+    { sec:'edu', id:25, g:'exercise', t:'Why staying active matters', org:'Versus Arthritis', d:'Short explainer on why keeping active helps with OA.', fmt:'Video', aud:'p', len:'2.5 min', yt:'Txn9Lp-3yhw', url:'https://www.youtube.com/watch?v=Txn9Lp-3yhw', cta:'Watch video' },
+    { sec:'edu', id:26, g:'clinician', t:'Exercise for OA: evidence and practice gaps', org:'Musculoskeletal Australia', d:'Lecture by a physiotherapist on the evidence for exercise and the gap between evidence and practice.', fmt:'Video', aud:'c', len:'60 min', yt:'WFJAjiPP1B0', url:'https://www.youtube.com/watch?v=WFJAjiPP1B0', cta:'Watch lecture' },
+    { sec:'edu', id:27, g:'exercise', t:'Exercise and physical activity for knee OA', org:'JointPain.ie, University of Limerick', d:'Information and resources on exercise for knee OA.', fmt:'Website', aud:'p', url:'https://jointpain.ie/for-patients/knee-pain/knee-osteoarthritis/understanding-treatments-knee/exercise-and-physical-activity/', cta:'Open website' },
 
-  var ICON = {
-    'Website': '<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="CUR" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" stroke="CUR" stroke-width="1.8"/></svg>',
-    'PDF / booklet': '<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M6 3h8l4 4v14H6z" stroke="CUR" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v4h4M9 12h6M9 16h6" stroke="CUR" stroke-width="1.8" stroke-linecap="round"/></svg>',
-    'Course / program': '<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M2 9l10-5 10 5-10 5z" stroke="CUR" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 11v5c2 2 10 2 12 0v-5" stroke="CUR" stroke-width="1.8"/></svg>',
-    'Questionnaire': '<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="14" height="17" rx="2" stroke="CUR" stroke-width="1.8"/><path d="M9 4h6v3H9zM8.5 12l1.5 1.5 3-3M8.5 17h7" stroke="CUR" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    'Video': '<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="CUR" stroke-width="1.8"/><path d="M10 9v6l5-3z" fill="CUR"/></svg>'
-  };
-  var PANEL = {
-    'Website': ['#E5EEF9', '#1D4F91'],
-    'PDF / booklet': ['#FDEFE3', '#A34B0C'],
-    'Course / program': ['#E3F3F0', '#0F5F54'],
-    'Questionnaire': ['#EFEAF8', '#5B3D99'],
-    'Video': ['#DCE6F2', '#0B2A4A']
-  };
-  function icon(fmt, color){ return ICON[fmt].replace(/CUR/g, color); }
+  { sec:'assess', id:101, g:'screen', t:'Adult pre-exercise screening tool', org:'Exercise and Sports Science Australia', d:'Screens for people at higher risk of an adverse event during exercise.', fmt:'Questionnaire', aud:'c', url:'https://www.essa.org.au/Common/Uploaded%20files/Tools%20and%20templates/Adult%20Pre%20Screening%20Tool%202021.pdf', cta:'Download PDF' },
+  { sec:'assess', id:102, g:'screen', t:'Pre-participation health screening algorithm', org:'American College of Sports Medicine', d:'Flow chart on when someone needs medical clearance before starting exercise.', fmt:'PDF / booklet', aud:'c', url:'https://www.exerciseismedicine.org/wp-content/uploads/2021/04/EIM-exercise-preparticipation-screening.pdf', cta:'Download PDF' },
+  { sec:'assess', id:103, g:'function', t:'Physical performance tests (core set)', org:'Osteoarthritis Research Society International (OARSI)', d:'The recommended set of performance-based tests of physical function.', fmt:'Website', aud:'c', url:'https://oarsi.org/research-oarsi-success/physical-performance-measures', cta:'Open website' },
+  { sec:'assess', id:104, g:'function', t:'Physical performance tests via telehealth', org:'CHESM, University of Melbourne', d:'Manual for running physical performance tests over a video call.', fmt:'Website', aud:'c', url:'https://healthsciences.unimelb.edu.au/departments/physiotherapy/chesm/clinician-resources/telehealth-administered-performance-based-tests-for-chronic-lower-limb-musculoskeletal-pain', cta:'Open manual' },
+  { sec:'assess', id:113, g:'function', t:'Functional assessments for knee and hip OA', org:'Osteoarthritis Action Alliance', d:'One-page overview of recommended patient-reported outcomes and functional tests.', fmt:'PDF / booklet', aud:'c', url:'https://oaaction.unc.edu/wp-content/uploads/sites/623/2022/01/OAAA_17_Functional-Assessments-Action-Brief_d09.pdf', cta:'Download PDF' },
+  { sec:'assess', id:108, g:'function', t:'Osteoarthritis Knowledge Scale (OAKS)', org:'University of Otago, Wellington', d:'Questionnaire measuring knowledge about hip or knee OA.', fmt:'Questionnaire', aud:'c', url:'https://www.otago.ac.nz/wellington/departments/primaryhealthcaregeneralpractice/research/osteoarthritis-knowledge-scale-oaks', cta:'Get the questionnaire' },
+  { sec:'assess', id:105, g:'track', t:'Simple pain rating scales', org:'OA exercise toolkit', d:'Numerical pain rating scale ready to use in clinic.', fmt:'PDF / booklet', aud:'b', url:'https://blogs.unimelb.edu.au/exercisetoolkit/files/2024/05/Toolkit-Pain-Rating-Scales.pdf', cta:'Download PDF' },
+  { sec:'assess', id:106, g:'track', t:'Exercise logbook', org:'OA exercise toolkit', d:'Logbook for patients to record their exercise sessions.', fmt:'PDF / booklet', aud:'p', url:'https://blogs.unimelb.edu.au/exercisetoolkit/files/2024/05/OA-Toolkit-Physical-ActivityExercise-Logbook.pdf', cta:'Download PDF' },
+  { sec:'assess', id:107, g:'track', t:'Arthritis Tracker app', org:'Versus Arthritis', d:'Free app for tracking symptoms day to day.', fmt:'App', aud:'p', url:'https://versusarthritis.org/arthritis-tracker', cta:'Get the app' },
+  { sec:'assess', id:109, g:'guides', t:'Arthritis and exercise: the essentials', org:'Arthritis Australia', d:'Guide to exercise for arthritis, with tools and outcome measures.', fmt:'PDF / booklet', aud:'c', url:'https://arthritisaustralia.com.au/wordpress/wp-content/uploads/2018/10/Arthritis-and-exercise_the-essentials_update_final_140812.pdf', cta:'Download PDF' },
+  { sec:'assess', id:110, g:'guides', t:'Osteoarthritis tool', org:'Arthritis Alliance of Canada and Centre for Effective Practice', d:'Flow chart for assessment, including performance-based functional tests.', fmt:'PDF / booklet', aud:'c', url:'https://cep.health/tool/download/27/', cta:'Download PDF' },
+  { sec:'assess', id:111, g:'guides', t:'OACareTools', org:'Osteoarthritis Action Alliance', d:'Toolbox for clinicians, including patient and functional assessment.', fmt:'Website', aud:'c', url:'https://oaaction.unc.edu/oacaretools/', cta:'Open website' },
+  { sec:'assess', id:114, g:'guides', t:'OA pain assessment and monitoring', org:'Osteoarthritis Learning Center', d:'Set of resources including an infographic on assessing people with OA.', fmt:'Website', aud:'c', url:'https://osteoarthritiscme.com/resources/', cta:'Open website' },
+  { sec:'assess', id:115, g:'guides', t:'Keele osteoarthritis resources for clinicians', org:'Keele University', d:'Training and professional development on assessment, diagnosis and monitoring.', fmt:'Website', aud:'c', url:'https://www.keele.health/osteoarthritis-resources-clinicians/', cta:'Open website' },
+  { sec:'assess', id:112, g:'guides', t:'Does this patient have hip osteoarthritis?', org:'JAMA Network', d:'Objective assessment and diagnosis of hip OA.', fmt:'Video', aud:'c', yt:'tXQudrRMR5w', url:'https://www.youtube.com/watch?v=tXQudrRMR5w', cta:'Watch video' },
+  { sec:'assess', id:116, g:'guides', t:'Objective assessment of knee osteoarthritis', org:'Versus Arthritis', d:'How to carry out an objective assessment of knee OA.', fmt:'Video', aud:'c', yt:'MwVdXMnLxGk', url:'https://www.youtube.com/watch?v=MwVdXMnLxGk', cta:'Watch video' },
 
-  var RES = [
-    { id:1, g:'programs', t:'Taking control of your hip and knee osteoarthritis', org:'University of Melbourne (FutureLearn)', d:'Free 4-week online course for people with OA on understanding and managing their condition.', fmt:'Course / program', aud:'p', len:'4 weeks', url:'https://www.futurelearn.com/courses/taking-control-hip-and-knee-osteoarthritis', cta:'Start the course' },
-    { id:2, g:'understand', t:'Osteoarthritis information video', org:'University of Melbourne', d:'Explains what OA is and how lifestyle changes help manage it.', fmt:'Video', aud:'p', len:'12 min', yt:'o8ZJN56aSic', url:'https://www.youtube.com/watch?v=o8ZJN56aSic', cta:'Watch video' },
-    { id:3, g:'understand', t:'Osteoarthritis educational videos', org:'CHESM, University of Melbourne', d:'Short clips with experts and people living with OA on the condition and lifestyle management.', fmt:'Video', aud:'p', len:'', url:'https://healthsciences.unimelb.edu.au/departments/physiotherapy/chesm/video-library/education/osteoarthritis-educational-videos', cta:'Watch videos' },
-    { id:4, g:'understand', t:'Keele osteoarthritis resources', org:'Keele University', d:'Guidebook, leaflets and an animated video on managing OA.', fmt:'PDF / booklet', aud:'p', len:'', url:'https://www.keele.health/osteoarthritis-resources/', cta:'View resources' },
-    { id:5, g:'clinician', t:'Quality care standards for hip and knee OA', org:'Alberta Bone and Joint Institute', d:'Care standards toolkit, including the core treatment standard for exercise and physical activity.', fmt:'Website', aud:'c', len:'', url:'https://toolkit.albertaboneandjoint.com/osteoarthritis/individual-standards-toolkit-introduction/standard-5-core-treatment-2-exercise-and-physical-activity/', cta:'Open website' },
-    { id:6, g:'exercise', t:'Exercising with osteoarthritis (infographic)', org:'World Physiotherapy', d:'One-page infographic on exercise for OA. Easy to print or send.', fmt:'PDF / booklet', aud:'p', len:'1 page', url:'https://world.physio/sites/default/files/2022-06/WPTD2022-InfoSheet2-A4-Final-v1.pdf', cta:'Download PDF' },
-    { id:7, g:'programs', t:'painTRAINER', org:'painTRAINER', d:'Interactive 8-week online program for learning to manage chronic pain.', fmt:'Course / program', aud:'p', len:'8 weeks', url:'https://www.paintrainer.org', cta:'Open program' },
-    { id:8, g:'culture', t:'Staying moving, staying strong', org:'Arthritis Australia', d:'OA resources made for Aboriginal and Torres Strait Islander peoples.', fmt:'Website', aud:'p', len:'', url:'https://arthritisaustralia.com.au/managing-arthritis/staying-moving-staying-strong/', cta:'Open website' },
-    { id:9, g:'clinician', t:'Osteoarthritis Knowledge Scale (OAKS)', org:'University of Otago, Wellington', d:'Questionnaire measuring knowledge about hip or knee OA, based on international consensus.', fmt:'Questionnaire', aud:'c', len:'', url:'https://www.otago.ac.nz/wellington/departments/primaryhealthcaregeneralpractice/research/osteoarthritis-knowledge-scale-oaks', cta:'Get the questionnaire' },
-    { id:10, g:'understand', t:'Osteoarthritis self-management', org:'Arthritis Society Canada', d:'Covers the main parts of self-managing OA in one place.', fmt:'Website', aud:'p', len:'', url:'https://arthritis.ca/about-arthritis/arthritis-types-(a-z)/types/osteoarthritis/osteoarthritis-self-management', cta:'Open website' },
-    { id:11, g:'exercise', t:'Introduction to exercise for osteoarthritis', org:'Arthritis Society Canada', d:'Videos on OA and exercise, with follow-along programs for the hip, knee and shoulder.', fmt:'Video', aud:'p', len:'', url:'https://arthritis.ca/living-well/2020/introduction-to-exercise-for-osteoarthritis', cta:'Watch videos' },
-    { id:12, g:'exercise', t:'Physical activity and exercise', org:'Arthritis Australia', d:'Practical information on staying active with OA.', fmt:'Website', aud:'p', len:'', url:'https://arthritisaustralia.com.au/managing-arthritis/living-with-arthritis/physical-activity-and-exercise/', cta:'Open website' },
-    { id:13, g:'exercise', t:'Exercise Right: arthritis', org:'Exercise and Sports Science Australia', d:'How exercise helps with OA and what kinds to do.', fmt:'Website', aud:'p', len:'', url:'https://exerciseright.com.au/arthritis/', cta:'Open website' },
-    { id:14, g:'exercise', t:'My Knee self-management toolkit', org:'TREK, La Trobe University', d:'Knee OA toolkit on exercise and other treatments, useful for both patients and clinicians.', fmt:'Website', aud:'b', len:'', url:'https://myknee.trekeducation.org/exercise-and-physical-activity/', cta:'Open website' },
-    { id:15, g:'exercise', t:'Stay active', org:'Osteoarthritis Action Alliance', d:'Overview of the different types of exercise for OA.', fmt:'Website', aud:'p', len:'', url:'https://oaaction.unc.edu/active-living/', cta:'Open website' },
-    { id:16, g:'exercise', t:'Running and osteoarthritis (infographic)', org:'World Physiotherapy', d:'One-page infographic answering common questions about running with OA.', fmt:'PDF / booklet', aud:'p', len:'1 page', url:'https://world.physio/sites/default/files/2022-06/WPTD2022-InfoSheet4-A4-Final-v1.pdf', cta:'Download PDF' },
-    { id:18, g:'exercise', t:'Arthritis at home: exercise guide', org:'Arthritis Research Canada', d:'Guide to exercising at home with arthritis.', fmt:'Website', aud:'p', len:'', url:'https://www.arthritisresearch.ca/arthritis-at-home-exercise-guide/', cta:'Open website' },
-    { id:19, g:'understand', t:'Arthritis', org:'Centers for Disease Control and Prevention', d:'General information on arthritis and how it is treated.', fmt:'Website', aud:'p', len:'', url:'https://www.cdc.gov/arthritis/prevention/index.html', cta:'Open website' },
-    { id:20, g:'exercise', t:'Role of exercise in arthritis management', org:'Johns Hopkins Arthritis Center', d:'Why exercise matters in arthritis and how to prescribe it.', fmt:'Website', aud:'b', len:'', url:'https://www.hopkinsarthritis.org/patient-corner/disease-management/role-of-exercise-in-arthritis-management/', cta:'Open website' },
-    { id:21, g:'understand', t:'Arthritis and exercise (beyond the basics)', org:'UpToDate patient education', d:'Patient-level explanation of exercise for arthritis.', fmt:'Website', aud:'p', len:'', url:'https://www.uptodate.com/contents/arthritis-and-exercise-beyond-the-basics', cta:'Open website' },
-    { id:22, g:'exercise', t:'Keep moving booklet', org:'Versus Arthritis', d:'Exercise booklet with a diary and goal-setting pages patients can fill in.', fmt:'PDF / booklet', aud:'p', len:'', url:'https://www.versusarthritis.org/media/23930/keep-moving-information-booklet.pdf', cta:'Download PDF' },
-    { id:23, g:'exercise', t:'Benefits and types of exercise', org:'Arthritis Research Canada', d:'Why exercise helps, which types to try, and common barriers.', fmt:'Video', aud:'p', len:'7 min', yt:'3YS-IjNtfWk', url:'https://www.youtube.com/watch?v=3YS-IjNtfWk', cta:'Watch video' },
-    { id:24, g:'exercise', t:'GLA:D exercise program for OA', org:'GLA:D Australia', d:'What the GLA:D education and exercise program involves.', fmt:'Video', aud:'b', len:'4 min', yt:'B2XMszQP_pY', url:'https://www.youtube.com/watch?v=B2XMszQP_pY', cta:'Watch video' },
-    { id:25, g:'exercise', t:'Why staying active matters', org:'Versus Arthritis', d:'Short explainer on why keeping active helps with OA.', fmt:'Video', aud:'p', len:'2.5 min', yt:'Txn9Lp-3yhw', url:'https://www.youtube.com/watch?v=Txn9Lp-3yhw', cta:'Watch video' },
-    { id:26, g:'clinician', t:'Exercise for OA: evidence and practice gaps', org:'Musculoskeletal Australia', d:'Lecture by a physiotherapist on the evidence for exercise and the gap between evidence and practice.', fmt:'Video', aud:'c', len:'60 min', yt:'WFJAjiPP1B0', url:'https://www.youtube.com/watch?v=WFJAjiPP1B0', cta:'Watch lecture' },
-    { id:27, g:'exercise', t:'Exercise and physical activity for knee OA', org:'JointPain.ie, University of Limerick', d:'Information and resources on exercise for knee OA.', fmt:'Website', aud:'p', len:'', url:'https://jointpain.ie/for-patients/knee-pain/knee-osteoarthritis/understanding-treatments-knee/exercise-and-physical-activity/', cta:'Open website' }
-  ];
+  { sec:'rx', id:201, g:'ready', t:'My Knee Exercise', org:'University of Melbourne', d:'Self-directed knee strengthening and physical activity program.', fmt:'Course / program', aud:'p', url:'https://mykneeexercise.org.au/', cta:'Open program' },
+  { sec:'rx', id:202, g:'ready', t:'My Joint Yoga', org:'University of Melbourne', d:'Self-directed yoga program to do at home.', fmt:'Course / program', aud:'p', url:'https://myjointyoga.com.au/', cta:'Open program' },
+  { sec:'rx', id:205, g:'ready', t:'ESCAPE-pain exercise videos', org:'ESCAPE-pain', d:'Follow-along videos of the ESCAPE-pain knee and hip exercise programme.', fmt:'Video', aud:'p', url:'https://escape-pain.org/i-have-knee-hip-pain/exercise-videos/', cta:'Watch videos' },
+  { sec:'rx', id:206, g:'ready', t:'ESCAPE-pain education videos', org:'ESCAPE-pain', d:'Simple advice on managing knee and hip pain.', fmt:'Video', aud:'p', url:'https://escape-pain.org/i-have-knee-hip-pain/educational-videos/', cta:'Watch videos' },
+  { sec:'rx', id:210, g:'ready', t:'Exercising with arthritis', org:'Versus Arthritis', d:'Information, exercise sheets and videos.', fmt:'Website', aud:'p', url:'https://versusarthritis.org/about-arthritis/exercising-with-arthritis/', cta:'Open website' },
+  { sec:'rx', id:211, g:'ready', t:'Exercise and physical activity for knee OA', org:'JointPain.ie, University of Limerick', d:'Information and resources on exercise for knee OA.', fmt:'Website', aud:'p', url:'https://jointpain.ie/for-patients/knee-pain/knee-osteoarthritis/understanding-treatments-knee/exercise-and-physical-activity/', cta:'Open website' },
+  { sec:'rx', id:203, g:'dose', t:'FITT-VP principles', org:'American College of Sports Medicine', d:'Summary of exercise dosage recommendations.', fmt:'PDF / booklet', aud:'c', url:'https://blogs.unimelb.edu.au/exercisetoolkit/files/2024/05/FITT-VP-2.pdf', cta:'Download PDF' },
+  { sec:'rx', id:204, g:'dose', t:'Borg and modified Borg scales', org:'Cleveland Clinic', d:'Rating of perceived exertion scales for setting exercise intensity.', fmt:'Website', aud:'b', url:'https://my.clevelandclinic.org/health/articles/17450-rated-perceived-exertion-rpe-scale', cta:'Open website' },
+  { sec:'rx', id:207, g:'learn', t:'TREK exercise prescription', org:'TREK, La Trobe University', d:'Principles of exercise prescription and progression.', fmt:'Website', aud:'c', url:'https://exercise.trekeducation.org/', cta:'Open website' },
+  { sec:'rx', id:208, g:'learn', t:'PEAK clinician course', org:'University of Melbourne (FutureLearn)', d:'Online course on best-practice care for knee OA, by video call or in person.', fmt:'Course / program', aud:'c', url:'https://www.futurelearn.com/courses/peak', cta:'Start the course' },
+  { sec:'rx', id:209, g:'learn', t:'7 recommendations for using exercise to treat OA', org:'La Trobe University', d:'Blog with examples, including what pain levels and flares to expect.', fmt:'Website', aud:'c', url:'https://semrc.blogs.latrobe.edu.au/blog-2-7-recommendations-use-exercise-treat-osteoarthritis/', cta:'Read the blog' },
 
-  var GI = {
-    understand: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="CUR" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="CUR" stroke-width="2" stroke-linecap="round"/></svg>',
-    exercise: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="14" cy="4.5" r="2" stroke="CUR" stroke-width="2"/><path d="M8 21l3-6 3 2v4M6 11l3-3 4 1 3 3 3 1M11 15l1-6" stroke="CUR" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    programs: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="13" rx="2" stroke="CUR" stroke-width="2"/><path d="M8 21h8M12 17v4" stroke="CUR" stroke-width="2" stroke-linecap="round"/></svg>',
-    culture: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="8" cy="8" r="3" stroke="CUR" stroke-width="2"/><circle cx="16.5" cy="9" r="2.5" stroke="CUR" stroke-width="2"/><path d="M2.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6M14 14.5c.8-.3 1.6-.5 2.5-.5 2.5 0 4.5 2.2 4.5 5" stroke="CUR" stroke-width="2" stroke-linecap="round"/></svg>',
-    clinician: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 3v6a5 5 0 0 0 10 0V3M6 3H4M16 3h2M11 14v2a4 4 0 0 0 8 0v-3" stroke="CUR" stroke-width="2" stroke-linecap="round"/><circle cx="19" cy="11" r="2" stroke="CUR" stroke-width="2"/></svg>'
-  };
-  var GROUPS = [
-    { id:'understand', title:'Understanding osteoarthritis', desc:'What OA is and how to manage it day to day.', bg:'#E5EEF9', fg:'#1D4F91' },
-    { id:'exercise', title:'Why and how to exercise', desc:'Benefits of exercise, what to do, and staying active.', bg:'#FDEFE3', fg:'#A34B0C' },
-    { id:'programs', title:'Online courses and programs', desc:'Structured programs people can work through at home.', bg:'#E3F3F0', fg:'#0F5F54' },
-    { id:'culture', title:'Culturally specific resources', desc:'Made for particular communities.', bg:'#EFEAF8', fg:'#5B3D99' },
-    { id:'clinician', title:'For clinicians: standards, measures and learning', desc:'Care standards, outcome measures and professional development.', bg:'#E8ECF1', fg:'#0B2A4A' }
-  ];
-  var AUD = { p:'For patients', c:'For clinicians', b:'Patients and clinicians' };
-  var TABS = [
-    { id:'edu', t:'Education and information', d:'Explaining OA and why exercise helps', n:27, bg:'#E5EEF9', fg:'#1D4F91', i:'understand' },
-    { id:'assess', t:'Assessment and monitoring', d:'Measures to track progress', n:16, bg:'#EFEAF8', fg:'#5B3D99', i:'clinician' },
-    { id:'rx', t:'Exercise prescription', d:'Programs, dosing and progression', n:11, bg:'#FDEFE3', fg:'#A34B0C', i:'exercise' },
-    { id:'adh', t:'Exercise adherence', d:'Helping people keep it up', n:7, bg:'#E3F3F0', fg:'#0F5F54', i:'programs' }
-  ];
-  var FORMATS = ['All', 'Video', 'Website', 'PDF / booklet', 'Course / program', 'Questionnaire'];
-  var AUDS = [['all','Everyone'], ['p','My patient'], ['c','Me (clinician)']];
+  { sec:'adh', id:301, g:'apps', t:'My Exercise Messages', org:'University of Melbourne', d:'Free app that sends messages to help people with OA keep up their exercise program.', fmt:'App', aud:'p', url:'https://apps.apple.com/nz/app/my-exercise-messages/id1529053965', cta:'App Store', url2:'https://play.google.com/store/apps/details?id=au.edu.unimelb.eresearch.myexercisemessages&hl=en_AU', cta2:'Google Play' },
+  { sec:'adh', id:305, g:'apps', t:'Knee Arthritis Exercises', org:'Google Play', d:'Free, simple app showing how to do recommended knee exercises. Android only.', fmt:'App', aud:'p', url:'https://play.google.com/store/apps/details?id=com.kneepainrelief.kneearthritisexercises', cta:'Google Play' },
+  { sec:'adh', id:306, g:'logs', t:"Let's move tracker", org:'Versus Arthritis', d:'Logbook to help people plan and monitor their exercise.', fmt:'PDF / booklet', aud:'p', url:'https://www.versusarthritis.org/media/23540/lets-move-physical-activity-tracker-april2021.pdf', cta:'Download PDF' },
+  { sec:'adh', id:307, g:'logs', t:'Exercise logbook', org:'OA exercise toolkit', d:'Logbook for patients to record their exercise sessions.', fmt:'PDF / booklet', aud:'p', url:'https://blogs.unimelb.edu.au/exercisetoolkit/files/2024/05/OA-Toolkit-Physical-ActivityExercise-Logbook.pdf', cta:'Download PDF' },
+  { sec:'adh', id:303, g:'tips', t:'Expert tips on sticking with exercise', org:'CHESM, University of Melbourne', d:'Tips from exercise experts on keeping up an exercise program.', fmt:'Video', aud:'p', len:'2 min', url:'https://vimeo.com/777243311/5cd2a83d11', cta:'Watch video' },
+  { sec:'adh', id:304, g:'tips', t:'ATEMPT adherence measure', org:'British Journal of Sports Medicine', d:'Questionnaire measuring adherence to exercise for musculoskeletal pain.', fmt:'Questionnaire', aud:'c', url:'https://bjsm.bmj.com/content/bjsports/suppl/2023/11/09/bjsports-2022-106347.DC1/bjsports-2022-106347supp008_data_supplement.pdf', cta:'Download PDF' }
+];
 
-  var state = { q:'', aud:'all', fmt:'All', tab:'edu' };
+var SECTIONS = [
+  { id:'edu', name:'Education and information', color:'#285E77', text:'#fff', tint:'#E7EFF3',
+    sub:'Help people understand their osteoarthritis and why exercise helps.', picks:[25,24,23],
+    recs:['Offer education and advice to everyone with OA.','Help people make sense of their OA from their own perspective.','Use positive language that doesn’t make exercise sound risky.','Explain why daily physical activity matters for long-term health.','Explain the role of exercise in OA treatment.','Explain that exercise improves pain and function.','Stress that benefits depend on keeping it up, like an ongoing medicine.','Explain that exercise doesn’t damage joints, and short-term pain isn’t harm.','Help people tell a flare-up apart from normal post-exercise soreness.','Address fears about exercise.','Correct misconceptions about safety, pain and effectiveness.'],
+    groups:[['understand','Understanding osteoarthritis','What OA is and how to manage it day to day.'],['exercise','Why and how to exercise','Benefits of exercise, what to do, and staying active.'],['programs','Online courses and programs','Structured programs people can work through at home.'],['culture','Culturally specific resources','Made for particular communities.'],['clinician','For clinicians','Care standards, measures and professional learning.']] },
+  { id:'assess', name:'Assessment and monitoring', color:'#694B78', text:'#fff', tint:'#EEE7F1',
+    sub:'Screen before exercise, set a baseline, and track progress over time.', picks:[105,106,107],
+    recs:['Do a thorough baseline assessment: difficulties, physical limits, function, participation and psychosocial factors.','Screen for red flags and check there are no contraindications to exercise.','Assess overall health and other conditions to identify precautions.','Set baseline measures and targets to track progress.','Monitor the response to the exercise program over time.'],
+    groups:[['screen','Screening before exercise','Check it is safe to start.'],['function','Function tests and outcome measures','Measure a baseline and track change.'],['track','Pain and exercise tracking','Simple tools to use with patients.'],['guides','Assessment guides and training','How-to guides, toolboxes and videos for clinicians.']] },
+  { id:'rx', name:'Exercise prescription', color:'#30675C', text:'#fff', tint:'#E2F0E9',
+    sub:'Choose the type and dose of exercise, then progress it.', picks:[201,205,202],
+    recs:['Set goals: agree on meaningful functional goals, and state the type, frequency, intensity and duration of exercise.','Choose exercise types: aim at the person’s impairments, keep programs simple and low-cost, and take their preferences into account.','Set the dose: start at a suitable level and encourage two or more sessions a week for the long term.','Modify and progress: adjust difficulty gradually, without large increases in pain.','Individualise: tailor to other conditions, pain, ability and capacity to exercise unsupervised.','Support implementation: give clear instructions, check understanding and build confidence.'],
+    groups:[['ready','Ready-made programs and patient information','Programs and videos people can follow at home.'],['dose','Dose and intensity','Tools for setting how much and how hard.'],['learn','Clinician learning','Courses and guides on prescribing and progressing exercise.']] },
+  { id:'adh', name:'Exercise adherence', color:'#E9B85E', text:'#22364A', tint:'#F7EBCF',
+    sub:'Help people keep exercising after the first few weeks.', picks:[301,306,303],
+    recs:['Motivate the person to start and keep up the program.','Identify barriers and facilitators early, and build personal strategies together.','Make sure the program is achievable.','Give feedback on performance and outcomes.','Have other options ready if adherence gets hard.','Help the person keep exercising in the community after treatment ends.'],
+    groups:[['apps','Apps','Reminders and exercise guides on a phone.'],['logs','Logbooks and trackers','Printable sheets for planning and recording exercise.'],['tips','Tips and measures','Advice for patients and a measure for clinicians.']] }
+];
 
-  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+var FORMATS = ['All','Video','Website','PDF / booklet','Course / program','Questionnaire','App'];
+var AUDS = [['all','Everyone'],['p','Patients'],['c','Clinicians']];
+var AUD = { p:'For patients', c:'For clinicians', b:'Patients and clinicians' };
+var FMT_STYLE = { 'Video':['#E7EFF3','#285E77'], 'Website':['#E7EFF3','#285E77'], 'PDF / booklet':['#F7EBCF','#735018'], 'Course / program':['#E2F0E9','#30675C'], 'Questionnaire':['#EEE7F1','#694B78'], 'App':['#F8E8E2','#873C31'] };
+var ICON = {
+  'Website':'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+  'PDF / booklet':'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+  'Course / program':'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/>',
+  'Questionnaire':'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M8.5 11l1.5 1.5 3-3M8.5 17h7"/>',
+  'Video':'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9v6l5-3z"/>',
+  'App':'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/>'
+};
+function icon(f,c,s){ return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="'+c+'" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[f]+'</svg>'; }
+var EXT = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 
-  function media(r, big){
-    if (r.yt) {
-      return '<div class="media"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + r.yt + '/hqdefault.jpg" onerror="this.remove()">' +
-        '<span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span>' +
-        (r.len ? '<span class="dur">' + esc(r.len) + '</span>' : '') + '</div>';
-    }
-    var p = PANEL[r.fmt];
-    var iconColor = p[1];
-    return '<div class="media panel" style="background:' + p[0] + ';color:' + p[1] + '">' +
-      '<span class="big">' + icon(r.fmt, iconColor) + '</span>' +
-      '<span class="org">' + esc(r.org) + '</span></div>';
+function actions(r){
+  var cta = r.cta + (r.fmt==='Video' && r.len ? ' · '+r.len : '');
+  return '<a class="go" href="'+r.url+'" target="_blank" rel="noopener">'+esc(cta)+' '+EXT+'</a>'+
+    (r.url2 ? '<a class="go alt" href="'+r.url2+'" target="_blank" rel="noopener">'+esc(r.cta2)+' '+EXT+'</a>' : '')+
+    '<button class="copy" data-url="'+r.url+'">Copy link</button>';
+}
+function tags(r){
+  return '<div class="tags"><span class="tag '+r.aud+'">'+AUD[r.aud]+'</span><span class="tag">'+r.fmt+'</span>'+(r.len && !r.yt ? '<span class="tag">'+esc(r.len)+'</span>':'')+'</div>';
+}
+function videoCard(r){
+  return '<article class="vcard"><a class="thumb" href="'+r.url+'" target="_blank" rel="noopener" aria-label="Watch: '+esc(r.t)+'">'+
+    '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+r.yt+'/hqdefault.jpg" onerror="this.remove()">'+
+    '<span class="play"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span>'+
+    (r.len ? '<span class="dur">'+esc(r.len)+'</span>':'')+'</a>'+
+    '<div class="b"><h4 class="rt">'+esc(r.t)+'</h4><p class="ro">'+esc(r.org)+'</p><p class="rd" style="flex:1">'+esc(r.d)+'</p>'+
+    '<div class="tags"><span class="tag '+r.aud+'">'+AUD[r.aud]+'</span></div>'+
+    '<div class="acts" style="justify-content:flex-start;margin-top:8px">'+actions(r)+'</div></div></article>';
+}
+function row(r){
+  var st = FMT_STYLE[r.fmt];
+  return '<article class="row"><span class="tile" style="background:'+st[0]+'">'+icon(r.fmt, st[1], 26)+'</span>'+
+    '<div><h4 class="rt">'+esc(r.t)+'</h4><p class="ro">'+esc(r.org)+'</p><p class="rd">'+esc(r.d)+'</p>'+tags(r)+'</div>'+
+    '<div class="acts">'+actions(r)+'</div></article>';
+}
+function groupHtml(title, desc, items){
+  var vids = items.filter(function(r){return r.yt;}), rest = items.filter(function(r){return !r.yt;});
+  return '<section class="group"><h3>'+title+' <small>'+items.length+'</small></h3>'+(desc?'<p class="gd">'+desc+'</p>':'')+
+    (vids.length ? '<div class="vgrid">'+vids.map(videoCard).join('')+'</div>' : '')+
+    (rest.length ? '<div class="list">'+rest.map(row).join('')+'</div>' : '')+'</section>';
+}
+
+
+/* ============================================================
+   RECOMMENDED PICKS. To change what is recommended for each need,
+   change the id numbers in "picks" (ids are in the resource list above)
+   and the reason in WHY.
+   ============================================================ */
+var NEEDS = [
+  { id:'give', icon:'Video', bg:'#E7EFF3', fg:'#285E77', t:'Something for my patient to watch or read', s:'Short, plain-language education to send home', picks:[3,2,4], sec:'edu' },
+  { id:'safe', icon:'Questionnaire', bg:'#EEE7F1', fg:'#694B78', t:'Check it’s safe and measure progress', s:'Screening, function tests and pain scales', picks:[101,103,105], sec:'assess' },
+  { id:'program', icon:'Course / program', bg:'#E2F0E9', fg:'#30675C', t:'Set up a home exercise program', s:'Ready-made programs people can follow', picks:[201,202,205], sec:'rx' },
+  { id:'stick', icon:'App', bg:'#F7EBCF', fg:'#735018', t:'Help someone stick with it', s:'Apps, logbooks and tips', picks:[301,306,303], sec:'adh' }
+];
+/* Resources for the clinician's own learning (not for giving to patients) */
+var LEARN_PICKS = [115,209,207];
+var LEARN_MORE = [5,26,109,110,111,114,112,116,208,203];
+var WHY = {
+  3:'Named most often by clinicians in our survey, especially the stories from people living with OA.',
+  2:'One video that covers the basics. Clinicians in our survey liked sharing it with patients.',
+  4:'A guidebook and leaflets from Keele University, to print or send.',
+  101:'A standard screening form to complete before someone starts exercise.',
+  103:'The set of function tests recommended by the Osteoarthritis Research Society International.',
+  105:'A one-page pain scale, ready to print.',
+  201:'One of the resources clinicians in our survey named most often.',
+  202:'A home yoga option, named by several clinicians in our survey.',
+  205:'Follow-along videos for both knee and hip.',
+  301:'Scored 5 out of 5 by the review panel. Works on iPhone and Android.',
+  306:'A printable planner and log. Scored 5 out of 5 by the review panel.',
+  303:'Two minutes long, so easy to play during a consult.',
+  115:'Training from Keele University on assessment, diagnosis and monitoring.',
+  209:'A short read with worked examples. Scored 4.8 out of 5 by the review panel.',
+  207:'Covers the principles of prescribing and progressing exercise.'
+};
+
+var ART = {"edu":"<ellipse cx=\"110\" cy=\"166\" rx=\"88\" ry=\"8\" fill=\"#285E77\" opacity=\".10\"/>\n<path d=\"M29 142Q18 117 31 93Q42 72 68 72H147Q180 72 189 103L198 148Q199 157 188 157H32Z\" fill=\"#BFD6DE\"/>\n<rect x=\"24\" y=\"145\" width=\"10\" height=\"22\" rx=\"4\" fill=\"#285E77\"/><rect x=\"185\" y=\"145\" width=\"10\" height=\"22\" rx=\"4\" fill=\"#285E77\"/>\n<!-- person left, reading with another -->\n<path d=\"M50 103Q46 85 57 76Q64 70 81 72L96 83Q107 97 98 123L91 135H51Z\" fill=\"#285E77\"/>\n<path d=\"M67 76L68 65L81 64L84 77Z\" fill=\"#B97655\"/><path d=\"M63 44Q64 33 77 33Q91 35 92 49L89 62Q84 72 75 69Q65 67 63 55Z\" fill=\"#C88B69\"/><path d=\"M62 51Q51 44 58 31Q68 20 82 26Q98 28 96 45L85 42L79 34Q74 46 62 51Z\" fill=\"#253B50\"/>\n<path d=\"M52 125Q70 117 92 126L120 137Q128 141 122 152L106 166H92L99 151L67 148Q48 145 52 125Z\" fill=\"#536B86\"/><path d=\"M90 164L106 164L110 170Q110 174 103 174H83Q80 171 90 164Z\" fill=\"#22364A\"/>\n<!-- person right -->\n<path d=\"M130 76Q151 69 165 82Q178 94 174 129L164 137H119Q110 109 119 88Z\" fill=\"#B85C4D\"/>\n<path d=\"M138 76L139 63L152 63L155 78Z\" fill=\"#E6B28C\"/><path d=\"M131 45Q131 30 144 28Q162 26 165 45L161 58Q157 70 146 70Q132 67 131 54Z\" fill=\"#E6B28C\"/><path d=\"M130 54Q122 43 129 30Q138 18 153 23Q171 27 167 46Q157 41 155 33Q146 44 132 44Z\" fill=\"#D9DAD2\"/><path d=\"M158 127Q177 128 173 144L161 167H146L151 151H120Q109 147 114 134Z\" fill=\"#694B78\"/><path d=\"M145 165H160L165 171Q165 175 158 175H138Q134 172 145 165Z\" fill=\"#22364A\"/>\n<path d=\"M56 88Q46 92 50 107L65 120Q71 123 79 118L98 106\" fill=\"none\" stroke=\"#C88B69\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M167 93Q174 104 164 113L145 120L120 106\" fill=\"none\" stroke=\"#E6B28C\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M86 96Q105 95 112 102Q123 94 139 97L135 119Q121 117 112 123Q103 117 88 119Z\" fill=\"#FFF9EC\" stroke=\"#285E77\" stroke-width=\"1.5\"/><path d=\"M112 102V122M93 102l13 4M118 106l14-4\" stroke=\"#91AAB3\" stroke-width=\"1.5\" stroke-linecap=\"round\" fill=\"none\"/>\n<path d=\"M92 16q18-12 35 0v17h-11l-8 7v-7H92Z\" fill=\"#F0C778\"/><path d=\"M101 24h17\" stroke=\"#735018\" stroke-width=\"2\" stroke-linecap=\"round\"/>","assess":"<ellipse cx=\"110\" cy=\"170\" rx=\"82\" ry=\"7\" fill=\"#694B78\" opacity=\".12\"/>\n<path d=\"M45 137Q41 114 55 94L75 88Q94 91 103 117L98 143Z\" fill=\"#9C7BAC\"/><path d=\"M63 91l1-12 16-2 4 15Z\" fill=\"#915C45\"/><path d=\"M59 56Q60 40 77 40Q91 41 94 57L88 72Q84 83 73 81Q60 80 58 67Z\" fill=\"#A66A50\"/>\n<path d=\"M58 67Q47 56 55 43Q58 35 69 34Q82 25 92 37Q100 43 95 58L84 48Q72 58 58 59Z\" fill=\"#29394A\"/><path d=\"M54 137Q75 126 97 139L116 150L105 165H87L91 153L54 155Z\" fill=\"#285E77\"/><path d=\"M87 163H104L110 169Q110 173 105 173H80Q76 170 87 163Z\" fill=\"#22364A\"/>\n<path d=\"M34 155h43M38 156v15M72 156v15\" stroke=\"#694B78\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n<path d=\"M107 38h65q10 0 10 10v104q0 9-10 9h-65q-10 0-10-9V48q0-10 10-10Z\" fill=\"#694B78\" transform=\"rotate(9 140 100)\"/><g transform=\"rotate(9 140 100)\"><rect x=\"105\" y=\"46\" width=\"69\" height=\"106\" rx=\"5\" fill=\"#FFF9EC\"/><path d=\"M124 41q0-9 10-9h12q10 0 10 9v11h-32Z\" fill=\"#E9B85E\"/><g fill=\"none\" stroke=\"#30675C\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M116 69l4 4 7-8M116 91l4 4 7-8M116 113l4 4 7-8\"/></g><path d=\"M134 70h27M134 92h27M134 114h27M116 136h45\" stroke=\"#B8C3BF\" stroke-width=\"3\" stroke-linecap=\"round\"/></g>\n<path d=\"M92 104L107 115L120 110\" fill=\"none\" stroke=\"#A66A50\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M54 104L48 125L69 133\" fill=\"none\" stroke=\"#A66A50\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<circle cx=\"181\" cy=\"29\" r=\"13\" fill=\"#E9B85E\"/><path d=\"m175 29 4 4 8-9\" stroke=\"#735018\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/>","rx":"<ellipse cx=\"110\" cy=\"171\" rx=\"83\" ry=\"7\" fill=\"#30675C\" opacity=\".13\"/>\n<!-- chair and seated larger-bodied exerciser -->\n<path d=\"M56 79v65h76M62 146l-6 25M126 146l8 25\" fill=\"none\" stroke=\"#285E77\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"47\" y=\"74\" width=\"17\" height=\"55\" rx=\"7\" fill=\"#A9C6B6\"/><rect x=\"49\" y=\"137\" width=\"90\" height=\"10\" rx=\"4\" fill=\"#A9C6B6\"/>\n<path d=\"M77 65Q94 52 112 60Q133 67 137 91L146 126Q131 140 81 132Q68 110 68 87Q68 73 77 65Z\" fill=\"#30675C\"/>\n<path d=\"M92 62l1-13 16 0 4 12Z\" fill=\"#B97757\"/><path d=\"M85 32Q85 17 101 17Q116 17 118 34L114 49Q109 59 100 57Q88 56 85 43Z\" fill=\"#CB8B67\"/><path d=\"M86 38Q77 29 82 19Q88 7 103 10Q119 10 121 28L112 27Q105 24 101 19Q96 29 86 30Z\" fill=\"#22364A\"/>\n<path d=\"M78 127Q93 121 110 130L126 139Q135 144 130 151L116 170H99L108 151L88 148Q75 146 78 127Z\" fill=\"#82638F\"/><path d=\"M98 168h18l5 6q1 4-6 4H88q-4-4 10-10Z\" fill=\"#22364A\"/><path d=\"M85 129Q105 122 124 129L151 138Q160 141 157 151L147 166H130L134 151L100 149Q82 147 85 129Z\" fill=\"#A680AA\"/><path d=\"M128 164h19l8 7q1 5-6 5h-28q-5-4 7-12Z\" fill=\"#22364A\"/>\n<path d=\"M78 80Q67 95 62 112L46 94\" stroke=\"#CB8B67\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M124 78Q141 90 151 106L172 87\" stroke=\"#CB8B67\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/>\n<g transform=\"rotate(-24 43 92)\"><rect x=\"28\" y=\"87\" width=\"30\" height=\"7\" rx=\"3\" fill=\"#22364A\"/><rect x=\"25\" y=\"80\" width=\"9\" height=\"21\" rx=\"3\" fill=\"#D9A94E\"/><rect x=\"53\" y=\"80\" width=\"9\" height=\"21\" rx=\"3\" fill=\"#D9A94E\"/></g><g transform=\"rotate(23 174 84)\"><rect x=\"159\" y=\"81\" width=\"30\" height=\"7\" rx=\"3\" fill=\"#22364A\"/><rect x=\"156\" y=\"74\" width=\"9\" height=\"21\" rx=\"3\" fill=\"#D9A94E\"/><rect x=\"184\" y=\"74\" width=\"9\" height=\"21\" rx=\"3\" fill=\"#D9A94E\"/></g>\n<path d=\"M30 67q-5-10 1-20M186 54q9 4 12 13\" fill=\"none\" stroke=\"#81A99A\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-dasharray=\"3 6\"/>","adh":"<ellipse cx=\"108\" cy=\"170\" rx=\"82\" ry=\"7\" fill=\"#A37431\" opacity=\".13\"/>\n<!-- older walking figure -->\n<path d=\"M82 99L103 103L99 131L78 167H62L79 126Z\" fill=\"#536B86\"/><path d=\"M98 100L119 104L130 132L148 164L133 170L108 138L94 121Z\" fill=\"#285E77\"/>\n<path d=\"M62 164h16l3 8q0 4-7 4H49q-4-3 1-6Z\" fill=\"#22364A\"/><path d=\"M133 165l15-5 10 8q5 5-2 7h-22q-5-2-1-10Z\" fill=\"#22364A\"/>\n<path d=\"M90 56Q110 51 124 64Q130 77 121 106Q103 114 80 101L81 73Z\" fill=\"#B85C4D\"/>\n<path d=\"M102 59l-1-13 13-4 5 17Z\" fill=\"#D9AA83\"/><path d=\"M96 28Q96 14 111 14Q126 16 127 30L122 44Q117 53 108 52Q96 49 96 37Z\" fill=\"#E6B28C\"/><path d=\"M96 37Q85 30 92 18Q97 7 111 9Q125 9 129 23L123 26Q118 23 116 17Q108 28 96 29Z\" fill=\"#D5D9D2\"/>\n<path d=\"M87 65L67 86L47 80\" fill=\"none\" stroke=\"#E6B28C\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M120 68L142 91L160 83\" fill=\"none\" stroke=\"#E6B28C\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M157 82q11-7 14 3l-4 10-5 72\" stroke=\"#694B78\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"/>\n<g transform=\"translate(17 20) rotate(-8 22 28)\"><rect width=\"43\" height=\"47\" rx=\"6\" fill=\"#FFF9EC\" stroke=\"#D4A14D\" stroke-width=\"2\"/><path d=\"M0 13H43\" stroke=\"#D4A14D\" stroke-width=\"2\"/><path d=\"M11 0v7M32 0v7\" stroke=\"#694B78\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"m11 28 7 7 14-16\" fill=\"none\" stroke=\"#30675C\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>\n<path d=\"M33 131q-11 4-15 13M29 146q-8 2-12 7\" stroke=\"#CE9A50\" stroke-width=\"2.5\" stroke-linecap=\"round\" fill=\"none\"/>","hero":"<path d=\"M32 255Q13 181 70 119Q107 78 177 83Q218 23 299 42Q379 44 395 111Q475 114 489 183Q504 258 445 293H79Q40 289 32 255Z\" fill=\"#DDE8ED\"/>\n<path d=\"M45 285Q131 269 258 277Q396 268 478 285Q395 301 259 300Q123 303 45 285Z\" fill=\"#285E77\" opacity=\".11\"/>\n<circle cx=\"439\" cy=\"65\" r=\"28\" fill=\"#E9B85E\" opacity=\".9\"/><path d=\"M35 95l7-12 7 12 12 7-12 7-7 12-7-12-12-7Z\" fill=\"#E9B85E\"/>\n<path d=\"M426 239q18-33 43-33M447 240q-1-21 11-34M461 245q15-10 27-7\" fill=\"none\" stroke=\"#93B5A7\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<!-- taller dark-skinned person, in a relaxed walking pose -->\n<g transform=\"translate(39 36)\">\n<path d=\"M41 148Q50 139 71 143L76 185L58 242H37L48 182Z\" fill=\"#3B687D\"/><path d=\"M63 145L91 147L103 187L125 239L107 246L80 199L62 181Z\" fill=\"#285E77\"/><path d=\"M37 239h22l5 9q1 6-8 6H26q-7-4 0-9Z\" fill=\"#22364A\"/><path d=\"M107 241l18-7 12 10q6 7-4 10h-28q-5-3 2-13Z\" fill=\"#22364A\"/>\n<path d=\"M48 67Q65 55 83 63Q98 72 101 92L91 150Q68 160 39 146L36 98Q36 75 48 67Z\" fill=\"#E9B85E\"/>\n<path d=\"M58 66L58 49L76 47L80 64Z\" fill=\"#82503F\"/><path d=\"M52 30Q52 12 69 11Q86 11 89 30L85 47Q80 60 69 58Q55 56 53 44Z\" fill=\"#996048\"/><path d=\"M52 41Q41 31 48 19Q42 10 54 5Q61-3 72 4Q86 0 90 13Q97 22 88 33L81 23Q71 29 54 30Z\" fill=\"#22364A\"/>\n<path d=\"M42 81L17 114L4 96\" stroke=\"#996048\" stroke-width=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M96 83L120 114L139 103\" stroke=\"#996048\" stroke-width=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/>\n<path d=\"M40 75q9-9 17-8l-12 27-12-6Z\" fill=\"#E9B85E\"/><path d=\"M84 67q12 1 18 16l5 13-16 3Z\" fill=\"#E9B85E\"/>\n<path d=\"M48 146q20 6 42-1\" fill=\"none\" stroke=\"#C18B38\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n</g>\n<!-- seated strength exerciser, middle foreground -->\n<g transform=\"translate(155 89) scale(1.05)\">\n<path d=\"M56 79v65h76M62 146l-6 25M126 146l8 25\" fill=\"none\" stroke=\"#285E77\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"47\" y=\"74\" width=\"17\" height=\"55\" rx=\"7\" fill=\"#A9C6B6\"/><rect x=\"49\" y=\"137\" width=\"90\" height=\"10\" rx=\"4\" fill=\"#A9C6B6\"/>\n<path d=\"M77 65Q94 52 112 60Q133 67 137 91L146 126Q131 140 81 132Q68 110 68 87Q68 73 77 65Z\" fill=\"#30675C\"/>\n<path d=\"M92 62l1-13 16 0 4 12Z\" fill=\"#B97757\"/><path d=\"M85 32Q85 17 101 17Q116 17 118 34L114 49Q109 59 100 57Q88 56 85 43Z\" fill=\"#CB8B67\"/><path d=\"M86 38Q77 29 82 19Q88 7 103 10Q119 10 121 28L112 27Q105 24 101 19Q96 29 86 30Z\" fill=\"#22364A\"/>\n<path d=\"M78 127Q93 121 110 130L126 139Q135 144 130 151L116 170H99L108 151L88 148Q75 146 78 127Z\" fill=\"#82638F\"/><path d=\"M98 168h18l5 6q1 4-6 4H88q-4-4 10-10Z\" fill=\"#22364A\"/><path d=\"M85 129Q105 122 124 129L151 138Q160 141 157 151L147 166H130L134 151L100 149Q82 147 85 129Z\" fill=\"#A680AA\"/><path d=\"M128 164h19l8 7q1 5-6 5h-28q-5-4 7-12Z\" fill=\"#22364A\"/>\n<path d=\"M78 80Q67 95 62 112L46 94\" stroke=\"#CB8B67\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M124 78Q141 90 151 106L172 87\" stroke=\"#CB8B67\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/>\n<g transform=\"rotate(-24 43 92)\"><rect x=\"28\" y=\"87\" width=\"30\" height=\"7\" rx=\"3\" fill=\"#22364A\"/><rect x=\"25\" y=\"80\" width=\"9\" height=\"21\" rx=\"3\" fill=\"#D9A94E\"/><rect x=\"53\" y=\"80\" width=\"9\" height=\"21\" rx=\"3\" fill=\"#D9A94E\"/></g><g transform=\"rotate(23 174 84)\"><rect x=\"159\" y=\"81\" width=\"30\" height=\"7\" rx=\"3\" fill=\"#22364A\"/><rect x=\"156\" y=\"74\" width=\"9\" height=\"21\" rx=\"3\" fill=\"#D9A94E\"/><rect x=\"184\" y=\"74\" width=\"9\" height=\"21\" rx=\"3\" fill=\"#D9A94E\"/></g>\n<path d=\"M30 67q-5-10 1-20M186 54q9 4 12 13\" fill=\"none\" stroke=\"#81A99A\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-dasharray=\"3 6\"/></g>\n<!-- older adult walking with cane -->\n<g transform=\"translate(305 93) scale(1.05)\">\n<path d=\"M82 99L103 103L99 131L78 167H62L79 126Z\" fill=\"#536B86\"/><path d=\"M98 100L119 104L130 132L148 164L133 170L108 138L94 121Z\" fill=\"#285E77\"/>\n<path d=\"M62 164h16l3 8q0 4-7 4H49q-4-3 1-6Z\" fill=\"#22364A\"/><path d=\"M133 165l15-5 10 8q5 5-2 7h-22q-5-2-1-10Z\" fill=\"#22364A\"/>\n<path d=\"M90 56Q110 51 124 64Q130 77 121 106Q103 114 80 101L81 73Z\" fill=\"#B85C4D\"/>\n<path d=\"M102 59l-1-13 13-4 5 17Z\" fill=\"#D9AA83\"/><path d=\"M96 28Q96 14 111 14Q126 16 127 30L122 44Q117 53 108 52Q96 49 96 37Z\" fill=\"#E6B28C\"/><path d=\"M96 37Q85 30 92 18Q97 7 111 9Q125 9 129 23L123 26Q118 23 116 17Q108 28 96 29Z\" fill=\"#D5D9D2\"/>\n<path d=\"M87 65L67 86L47 80\" fill=\"none\" stroke=\"#E6B28C\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M120 68L142 91L160 83\" fill=\"none\" stroke=\"#E6B28C\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M157 82q11-7 14 3l-4 10-5 72\" stroke=\"#694B78\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"/>\n</g>\n<path d=\"M69 223q-14-9-15-24M70 235q-18-3-28-14\" stroke=\"#93B5A7\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/>","patient":"<ellipse cx=\"110\" cy=\"166\" rx=\"88\" ry=\"8\" fill=\"#285E77\" opacity=\".10\"/>\n<path d=\"M29 142Q18 117 31 93Q42 72 68 72H147Q180 72 189 103L198 148Q199 157 188 157H32Z\" fill=\"#BFD6DE\"/>\n<rect x=\"24\" y=\"145\" width=\"10\" height=\"22\" rx=\"4\" fill=\"#285E77\"/><rect x=\"185\" y=\"145\" width=\"10\" height=\"22\" rx=\"4\" fill=\"#285E77\"/>\n<!-- person left, reading with another -->\n<path d=\"M50 103Q46 85 57 76Q64 70 81 72L96 83Q107 97 98 123L91 135H51Z\" fill=\"#285E77\"/>\n<path d=\"M67 76L68 65L81 64L84 77Z\" fill=\"#B97655\"/><path d=\"M63 44Q64 33 77 33Q91 35 92 49L89 62Q84 72 75 69Q65 67 63 55Z\" fill=\"#C88B69\"/><path d=\"M62 51Q51 44 58 31Q68 20 82 26Q98 28 96 45L85 42L79 34Q74 46 62 51Z\" fill=\"#253B50\"/>\n<path d=\"M52 125Q70 117 92 126L120 137Q128 141 122 152L106 166H92L99 151L67 148Q48 145 52 125Z\" fill=\"#536B86\"/><path d=\"M90 164L106 164L110 170Q110 174 103 174H83Q80 171 90 164Z\" fill=\"#22364A\"/>\n<!-- person right -->\n<path d=\"M130 76Q151 69 165 82Q178 94 174 129L164 137H119Q110 109 119 88Z\" fill=\"#B85C4D\"/>\n<path d=\"M138 76L139 63L152 63L155 78Z\" fill=\"#E6B28C\"/><path d=\"M131 45Q131 30 144 28Q162 26 165 45L161 58Q157 70 146 70Q132 67 131 54Z\" fill=\"#E6B28C\"/><path d=\"M130 54Q122 43 129 30Q138 18 153 23Q171 27 167 46Q157 41 155 33Q146 44 132 44Z\" fill=\"#D9DAD2\"/><path d=\"M158 127Q177 128 173 144L161 167H146L151 151H120Q109 147 114 134Z\" fill=\"#694B78\"/><path d=\"M145 165H160L165 171Q165 175 158 175H138Q134 172 145 165Z\" fill=\"#22364A\"/>\n<path d=\"M56 88Q46 92 50 107L65 120Q71 123 79 118L98 106\" fill=\"none\" stroke=\"#C88B69\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M167 93Q174 104 164 113L145 120L120 106\" fill=\"none\" stroke=\"#E6B28C\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M86 96Q105 95 112 102Q123 94 139 97L135 119Q121 117 112 123Q103 117 88 119Z\" fill=\"#FFF9EC\" stroke=\"#285E77\" stroke-width=\"1.5\"/><path d=\"M112 102V122M93 102l13 4M118 106l14-4\" stroke=\"#91AAB3\" stroke-width=\"1.5\" stroke-linecap=\"round\" fill=\"none\"/>\n<path d=\"M92 16q18-12 35 0v17h-11l-8 7v-7H92Z\" fill=\"#F0C778\"/><path d=\"M101 24h17\" stroke=\"#735018\" stroke-width=\"2\" stroke-linecap=\"round\"/>"};
+function artSvg(key){ var hero=key==='hero'; return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(hero?'0 0 520 320':'0 0 220 190')+'" aria-hidden="true" focusable="false">'+ART[key]+'</svg>'; }
+var state = { view:'home', need:null, sec:'edu', q:'', aud:'all', fmt:'All' };
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function sec(id){ return SECTIONS.filter(function(s){return s.id===id;})[0]; }
+function byId(id){ return RES.filter(function(r){return r.id===id;})[0]; }
+function n(secId){ return RES.filter(function(r){return r.sec===secId;}).length; }
+function need(id){ return NEEDS.filter(function(x){return x.id===id;})[0]; }
+var ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+var TICK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12l5 5 9-10"/></svg>';
+
+document.querySelectorAll('img[data-fallback]').forEach(function(img){
+  function swap(){ var s=document.createElement('span'); s.className='logo-fallback'; s.textContent=img.getAttribute('data-fallback'); img.replaceWith(s); }
+  if (img.complete && img.naturalWidth===0) swap(); else img.addEventListener('error', swap);
+});
+
+/* ---------- search: matches word stems, ignores filler words ---------- */
+var STOP = ['how','to','for','the','a','an','of','my','i','with','and','in','on','do','can','what','is','are','me','some','something'];
+function hay(r){
+  if (!r._h) { var s=sec(r.sec), g=s.groups.filter(function(x){return x[0]===r.g;})[0];
+    r._h = (r.t+' '+r.org+' '+r.d+' '+r.fmt+' '+s.name+' '+(g?g[1]:'')+' '+AUD[r.aud]+' '+(r.kw||'')).toLowerCase(); }
+  return r._h;
+}
+function stems(q){
+  return q.toLowerCase().split(/[^a-z0-9]+/).filter(function(w){ return w && STOP.indexOf(w)<0; })
+    .map(function(w){ if (w.length>3) w=w.replace(/s$/,''); return w.length>6 ? w.slice(0,6) : w; });
+}
+function search(pool, q){
+  var st = stems(q); if (!st.length) return pool;
+  var all = pool.filter(function(r){ var h=hay(r); return st.every(function(w){return h.indexOf(w)>-1;}); });
+  if (all.length) return all;
+  return pool.filter(function(r){ var h=hay(r); return st.some(function(w){return h.indexOf(w)>-1;}); });
+}
+
+function boldLead(r){ var i=r.indexOf(': '); return (i>0 && i<32) ? '<span><b>'+r.slice(0,i)+':</b>'+r.slice(i+1)+'</span>' : '<span>'+r+'</span>'; }
+function recCard(s, open){
+  var i = SECTIONS.indexOf(s)+1;
+  return '<article class="rec">'+(!open?'<div class="spot" style="background:'+s.tint+'">'+artSvg(s.id)+'</div>':'<div class="bar2" style="background:'+s.color+'"></div>')+'<div class="in">'+
+    '<div class="numrow"><span class="num" style="color:'+s.color+'">0'+i+'</span><span class="cnt">'+s.recs.length+' recommendations</span></div>'+
+    '<h3>'+s.name+'</h3><p class="sum">'+s.sub+'</p>'+
+    '<details'+(open?' open':'')+'><summary><span>Read the recommendations</span>'+ARROW+'</summary>'+
+    '<ol>'+s.recs.map(function(r){return '<li>'+boldLead(r)+'</li>';}).join('')+'</ol></details>'+
+    '<a class="see" href="#library/'+s.id+'">See the '+n(s.id)+' resources '+ARROW+'</a></div></article>';
+}
+function pickCard(r, i, noWhy){
+  return '<article class="pick"><span class="pn" aria-hidden="true">'+(i+1)+'</span><div>'+
+    '<h3 class="rt">'+esc(r.t)+'</h3><p class="ro">'+esc(r.org)+'</p><p class="rd">'+esc(r.d)+'</p>'+
+    (WHY[r.id] && !noWhy ? '<p class="why">'+TICK+'<span>'+WHY[r.id]+'</span></p>' : '')+
+    '<div class="tags"><span class="tag '+r.aud+'">'+AUD[r.aud]+'</span><span class="tag">'+r.fmt+'</span>'+(r.len?'<span class="tag">'+esc(r.len)+'</span>':'')+'</div>'+
+    '</div><div class="acts">'+actions(r)+'</div></article>';
+}
+function searchBox(cls, btn){
+  return '<form class="bigsearch '+(cls||'')+'" id="findform" role="search"><label class="sr" for="q">What are you looking for?</label>'+
+    '<input id="q" type="search" value="'+esc(state.q)+'" placeholder="e.g. logbook, yoga, how to prescribe exercise" autocomplete="off">'+
+    '<button type="submit">'+(btn||'Search')+'</button></form>';
+}
+
+function viewHome(){
+  var max = Math.max.apply(null, SECTIONS.map(function(s){return n(s.id);}));
+  return '<section class="wrap hero2"><div class="hcard"><img class="unilogo" src="data:image/png;base64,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" alt="The University of Melbourne"><div class="htext">'+
+    '<span class="hchip"><i>'+TICK.replace('currentColor','#fff')+'</i>Free · evidence-based · quality-checked</span>'+
+    '<h1>Hip and knee osteoarthritis exercise toolkit</h1>'+
+    '<p>High-quality resources on exercise for osteoarthritis, in one place. Developed by the Osteoarthritis Research Society International (OARSI) Rehabilitation Discussion Group.</p>'+
+    '<div class="hbtns"><a class="hbtn p" href="#find">Find a resource</a><a class="hbtn s" href="#experts">Expert recommendations</a></div>'+
+    '</div><div class="hart">'+
+    '<div class="ph-art">'+artSvg('hero')+'</div>'+
+    '<img src="hero.png" alt="" onerror="this.remove()" onload="this.previousSibling.style.display=\'none\'">'+
+    '<div class="floatb"><b>'+RES.length+'</b><span>resources, each<br>checked for quality</span></div>'+
+    '</div></div></section>'+
+
+    '<section class="wrap sech" id="experts"><p class="label">What the experts recommend</p>'+
+    '<h2>Delivering exercise for hip and knee osteoarthritis</h2>'+
+    '<p class="leadl">Recommendations from our international consensus study, in four areas. Open an area to read them.</p>'+
+    '<div class="recgrid">'+SECTIONS.map(function(s){return recCard(s,false);}).join('')+'</div></section>'+
+
+    '<section class="find" id="find"><div class="wrap"><h2>What are you looking for?</h2>'+searchBox()+
+    '<p class="hint">Search all '+RES.length+' resources by topic, format or name.</p>'+
+    '<div class="ql"><h3>Quick links</h3><div class="qlgrid">'+
+    NEEDS.map(function(x){ return '<a class="need" href="#need/'+x.id+'"><span class="ni" style="background:'+x.bg+'">'+icon(x.icon,x.fg,24)+'</span><span><b>'+x.t+'</b><small>'+x.s+'</small></span>'+ARROW+'</a>'; }).join('')+
+    '</div><a class="browseall" href="#library/edu">Or browse all '+RES.length+' resources '+ARROW+'</a><a class="ownlink" href="#learning" style="margin-top:0">Looking to build your own skills? See resources for your own learning '+ARROW+'</a></div></div></section>'+
+
+    '';
+}
+function viewNeed(){
+  var x = need(state.need), s = sec(x.sec);
+  return '<main class="wrap"><a class="back" href="#home">← Home</a><div class="ph tinted" style="background:'+s.tint+'"><div><h1>'+x.t+'</h1><p>'+x.s+'. Start with these.</p></div><span class="phart">'+artSvg(s.id)+'</span></div>'+
+    '<p class="label">Our picks</p>'+x.picks.map(function(id,i){ return pickCard(byId(id), i); }).join('')+
+    '<p class="label">What the experts recommend</p><div class="recgrid wide">'+recCard(s,false)+'</div>'+
+    '<div class="more"><b>Want more options?</b><span class="btnrow" style="margin:0">'+
+    (x.id==='give' ? '<a class="go alt" href="#patients">Open the patient page</a>' : '')+
+    '<a class="go" href="#library/'+x.sec+'">See all '+n(x.sec)+' in '+s.name+'</a></span></div></main>';
+}
+function viewLearning(){
+  return '<main class="wrap"><a class="back" href="#home">← Home</a><div class="ph tinted" style="background:#E7EFF3"><div><h1>For your own learning</h1>'+
+    '<p>Resources to build your own knowledge and skills, rather than to give to patients.</p></div><span class="phart">'+artSvg('edu')+'</span></div>'+
+    '<p class="label">Our picks</p>'+LEARN_PICKS.map(function(id,i){ return pickCard(byId(id), i); }).join('')+
+    groupHtml('More clinician learning','Care standards, assessment guides, courses and lectures.',LEARN_MORE.map(byId))+
+    '<p class="label">Expert recommendations in full</p><div class="recgrid wide">'+SECTIONS.map(function(s){return recCard(s,true);}).join('')+'</div></main>';
+}
+function libResults(){
+  var q = state.q.trim(), s = sec(state.sec);
+  var pool = q ? search(RES, q) : RES.filter(function(r){return r.sec===state.sec;});
+  var h = pool.filter(function(r){ return (state.aud==='all' || r.aud===state.aud || r.aud==='b') && (state.fmt==='All' || r.fmt===state.fmt); });
+  var body = '';
+  if (q) SECTIONS.forEach(function(z){ var it=h.filter(function(r){return r.sec===z.id;}); if (it.length) body += groupHtml(z.name,'',it); });
+  else s.groups.forEach(function(g){ var it=h.filter(function(r){return r.g===g[0];}); if (it.length) body += groupHtml(g[1],g[2],it); });
+  $('libres').innerHTML =
+    '<nav class="tabs" aria-label="Toolkit sections" style="margin-top:14px">'+
+    SECTIONS.map(function(z){ return '<a class="tab" style="text-decoration:none" href="#library/'+z.id+'"'+(z.id===state.sec && !q ? ' aria-current="page"':'')+'><span class="dot" style="background:'+z.color+'"></span>'+z.name+'</a>'; }).join('')+'</nav>'+
+    (q ? '<div class="ph" style="margin-top:24px"><h1>Results for “'+esc(q)+'”</h1><p>Matches from all four sections.</p></div>' : '<div class="ph tinted" style="margin-top:24px;background:'+s.tint+'"><div><h1>'+s.name+'</h1><p>'+s.sub+'</p></div><span class="phart">'+artSvg(s.id)+'</span></div>')+
+    '<div class="filters"><div class="chips"><span class="fl" id="aud-l">Who is it for?</span><div class="chips" role="group" aria-labelledby="aud-l">'+
+    AUDS.map(function(a){ return '<button class="chip" data-aud="'+a[0]+'" aria-pressed="'+(state.aud===a[0])+'">'+a[1]+'</button>'; }).join('')+
+    '</div></div><div class="chips"><span class="fl" id="fmt-l">Format</span><div class="chips" role="group" aria-labelledby="fmt-l">'+
+    FORMATS.map(function(f){ return '<button class="chip" data-fmt="'+f+'" aria-pressed="'+(state.fmt===f)+'">'+f+'</button>'; }).join('')+
+    '</div></div><span class="count"><span role="status">'+h.length+(q?' found':' of '+pool.length+' shown')+'</span>'+
+    ((q || state.aud!=='all' || state.fmt!=='All') ? '<button class="clear" id="clear">Clear</button>' : '')+'</span></div>'+
+    (body || '<div class="empty">No resources match. Try another word or clear the filters.</div>');
+}
+function viewLibrary(){ return '<main class="wrap">'+searchBox('libsearch')+'<div id="libres"></div></main>'; }
+function viewPatients(){
+  function pat(r){ return r.aud==='p' || r.aud==='b'; }
+  var start = need('give').picks.map(byId);
+  var progs = RES.filter(function(r){ return r.sec==='rx' && r.g==='ready'; });
+  var keep = RES.filter(function(r){ return r.sec==='adh' && pat(r); });
+  var used = start.concat(progs, keep).map(function(r){return r.id;});
+  var rest = RES.filter(function(r){ return r.sec==='edu' && pat(r) && used.indexOf(r.id)<0; });
+  return '<main class="wrap patient"><div class="ph tinted" style="margin-top:36px;background:#F7EBCF"><div><h1>Exercise and osteoarthritis: information for you</h1>'+
+    '<p>Your health professional may have sent you this page. Everything here is free and was checked by a panel of osteoarthritis experts. If you are unsure which exercises suit you, ask your physiotherapist or doctor.</p></div><span class="phart">'+artSvg('patient')+'</span></div>'+
+    '<p class="label">Start here</p>'+start.map(function(r,i){ return pickCard(r,i,true); }).join('')+
+    groupHtml('Exercise programs to follow at home','Step-by-step programs and videos.',progs)+
+    groupHtml('Keeping it going','Apps, logbooks and tips to help you stick with exercise.',keep)+
+    '<details class="fold"><summary>More to read and watch ('+rest.length+')</summary>'+groupHtml('More about osteoarthritis and exercise','',rest)+'</details></main>';
+}
+function pageUrl(h){ return location.href.split('#')[0]+'#'+h; }
+function renderNav(){
+  var items = [['home','Home'],['library/'+state.sec,'Full library'],['learning','For your own learning']];
+  $('nav').innerHTML = items.map(function(i){ var cur = i[0].split('/')[0]===state.view || (state.view==='need' && i[0]==='home'); return '<a href="#'+i[0]+'"'+(cur?' aria-current="page"':'')+'>'+i[1]+'</a>'; }).join('')+'<a href="#about">About</a>';
+}
+function render(){
+  var v = state.view;
+  $('view').innerHTML = v==='need' ? viewNeed() : v==='library' ? viewLibrary() : v==='patients' ? viewPatients() : v==='learning' ? viewLearning() : viewHome();
+  if (v==='library') libResults();
+  renderNav();
+}
+function route(){
+  var h = location.hash.replace('#','').split('/');
+  if (h[0]==='about') return;
+  if ((h[0]==='find' || h[0]==='experts') && state.view==='home') { var el=$(h[0]); if (el) el.scrollIntoView({behavior:'smooth'}); return; }
+  if (h[0]==='need' && need(h[1])) { state.view='need'; state.need=h[1]; }
+  else if (h[0]==='library') { state.view='library'; if (sec(h[1])) state.sec=h[1]; state.q=''; }
+  else if (h[0]==='patients') state.view='patients';
+  else if (h[0]==='learning') state.view='learning';
+  else state.view='home';
+  if (h[0]!=='library') state.q='';
+  render(); window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route);
+document.addEventListener('submit', function(e){
+  if (e.target.id!=='findform') return;
+  e.preventDefault(); state.q = $('q').value;
+  if (state.view!=='library') { state.view='library'; history.pushState(null,'','#library/'+state.sec); render(); window.scrollTo(0,0); }
+  else libResults();
+});
+document.addEventListener('input', function(e){
+  if (e.target.id==='q' && state.view==='library') { state.q = e.target.value; libResults(); }
+});
+document.addEventListener('click', function(e){
+  var b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.aud) { state.aud=b.dataset.aud; libResults(); }
+  else if (b.dataset.fmt) { state.fmt=b.dataset.fmt; libResults(); }
+  else if (b.id==='clear') { state.q=''; state.aud='all'; state.fmt='All'; $('q').value=''; libResults(); }
+  else if (b.classList.contains('copy')) {
+    var label = b.textContent;
+    try { navigator.clipboard.writeText(b.dataset.url).then(function(){ b.textContent='Link copied'; setTimeout(function(){ b.textContent=label; },1800); }).catch(function(){}); } catch(err){}
   }
-
-  function renderTiles(){
-    document.getElementById('tiles').innerHTML = TABS.map(function(t){
-      return '<button class="tile" data-tab="' + t.id + '"' + (t.id === state.tab ? ' aria-current="page"' : '') + '>' +
-        '<span class="ic" style="background:' + t.bg + '">' + GI[t.i].replace(/CUR/g, t.fg) + '</span>' +
-        '<span class="t">' + t.t + '</span><span class="d">' + t.d + '</span>' +
-        '<span class="c">' + t.n + ' resources' + (t.id === state.tab ? ' · You are here' : '') + '</span></button>';
-    }).join('');
-    document.getElementById('notice').classList.toggle('show', state.tab !== 'edu');
-  }
-
-  function renderQuick(){
-    document.getElementById('quickGrid').innerHTML = [25, 24, 23].map(function(id){
-      var r = RES.filter(function(x){ return x.id === id; })[0];
-      return '<a class="qcard" href="' + r.url + '" target="_blank" rel="noopener">' + media(r) +
-        '<div class="body"><div class="t">' + esc(r.t) + '</div><div class="o">' + esc(r.org) + ' · ' + esc(r.len) + '</div></div></a>';
-    }).join('');
-  }
-
-  function renderControls(){
-    document.getElementById('aud').innerHTML = AUDS.map(function(a){
-      return '<button data-aud="' + a[0] + '" aria-pressed="' + (state.aud === a[0]) + '">' + a[1] + '</button>';
-    }).join('');
-    document.getElementById('fmt').innerHTML = FORMATS.map(function(f){
-      var ic = f === 'All' ? '' : icon(f, state.fmt === f ? '#FFFFFF' : '#56616E').replace('width="28" height="28"', 'width="16" height="16"');
-      return '<button class="chip" data-fmt="' + f + '" aria-pressed="' + (state.fmt === f) + '">' + ic + f + '</button>';
-    }).join('');
-  }
-
-  function renderLib(){
-    var q = state.q.trim().toLowerCase();
-    var hits = RES.filter(function(r){
-      return (state.aud === 'all' || r.aud === state.aud || r.aud === 'b') &&
-        (state.fmt === 'All' || r.fmt === state.fmt) &&
-        (!q || (r.t + ' ' + r.org + ' ' + r.d + ' ' + r.fmt).toLowerCase().indexOf(q) > -1);
-    });
-    var html = GROUPS.map(function(g){
-      var items = hits.filter(function(r){ return r.g === g.id; });
-      if (!items.length) return '';
-      return '<div class="group"><div class="ghead"><span class="ic" style="background:' + g.bg + '">' + GI[g.id].replace(/CUR/g, g.fg) + '</span>' +
-        '<div><h3 class="serif">' + g.title + ' <span>(' + items.length + ')</span></h3><p>' + g.desc + '</p></div></div>' +
-        '<div class="grid">' + items.map(function(r){
-          var cta = r.cta + (r.fmt === 'Video' && r.len ? ' · ' + r.len : '');
-          return '<article class="card">' + media(r) + '<div class="body">' +
-            '<div class="tags"><span class="tag ' + r.aud + '">' + AUD[r.aud] + '</span>' +
-            (r.len && !r.yt ? '<span class="tag" style="background:#EEF1F4;color:#3A4552">' + esc(r.len) + '</span>' : '') + '</div>' +
-            '<h4>' + esc(r.t) + '</h4><p class="org">' + esc(r.org) + '</p><p class="desc">' + esc(r.d) + '</p>' +
-            '<div class="actions"><a class="go" href="' + r.url + '" target="_blank" rel="noopener">' + esc(cta) +
-            ' <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>' +
-            '<button class="copy" data-url="' + r.url + '">Copy link</button></div></div></article>';
-        }).join('') + '</div></div>';
-    }).join('');
-    document.getElementById('lib').innerHTML = html;
-    document.getElementById('empty').style.display = hits.length ? 'none' : 'block';
-    document.getElementById('count').innerHTML = 'Showing <strong>' + hits.length + '</strong> of ' + RES.length;
-    document.getElementById('clear').hidden = !(q || state.aud !== 'all' || state.fmt !== 'All');
-  }
-
-  function all(){ renderTiles(); renderControls(); renderLib(); }
-
-  document.getElementById('q').addEventListener('input', function(e){ state.q = e.target.value; renderLib(); });
-  document.addEventListener('click', function(e){
-    var b = e.target.closest('button');
-    if (!b) return;
-    if (b.dataset.tab) { state.tab = b.dataset.tab; renderTiles(); }
-    else if (b.dataset.aud) { state.aud = b.dataset.aud; renderControls(); renderLib(); }
-    else if (b.dataset.fmt) { state.fmt = b.dataset.fmt; renderControls(); renderLib(); }
-    else if (b.id === 'clear') { state.q = ''; state.aud = 'all'; state.fmt = 'All'; document.getElementById('q').value = ''; renderControls(); renderLib(); }
-    else if (b.classList.contains('copy')) {
-      var url = b.dataset.url;
-      try {
-        navigator.clipboard.writeText(url).then(function(){
-          b.textContent = 'Link copied';
-          setTimeout(function(){ b.textContent = 'Copy link'; }, 1800);
-        }).catch(function(){});
-      } catch (err) {}
-    }
-  });
-
-  renderQuick();
-  all();
-})();
+});
+route();
 </script>
 </body>
 </html>
